@@ -1,3 +1,4 @@
+import {retiredIds} from '../skills/dawnui/scripts/catalog.mjs';
 import { chromium } from 'playwright-core';
 import { readFile, mkdir, writeFile, rename, mkdtemp, rm } from 'node:fs/promises';
 import { resolve, relative, join } from 'node:path';
@@ -31,7 +32,7 @@ try {
   const demos=examples || JSON.parse((await readFile(join(root,'web/catalog.js'),'utf8')).replace(/^\s*window\.DawnInterfaces\s*=\s*/, '').trim().replace(/;$/,''));
   const license=await readFile(join(root,'LICENSE.md'),'utf8');
   if (!license.startsWith('Required Notice:') || !entries.length) throw Error('Missing license or components');
-  const ids=new Set();
+  const ids=new Set(retiredIds.keys());
   await mkdir(join(staging,'components'));
   for (const [i,e] of entries.entries()){
     if(!e.id || !e.type || !e.zh)throw Error(JSON.stringify(e));
@@ -53,6 +54,9 @@ try {
   await mkdir(join(dest,'components'),{recursive:true});
   for(const e of entries) await rename(join(staging,'components',e.id+'.html'),join(root,e.source));
   await rename(join(staging,'index.json'),join(dest,'index.json'));
+  for(const [old,current] of retiredIds){
+    if(entries.some(e=>e.id===current)) await rm(join(dest,'components',old+'.html'),{force:true});
+  }
   console.log(entries.length,collections.length,index.examples.length,entries.reduce((a,e)=>a+e.bytes,0));
 } finally {
   await browser.close();

@@ -16,7 +16,7 @@ try{
  const {total}=await call('list_collections');
  console.log(total);
  const [hit]=(await call('search_components',{query:'吸入收藏'})).results;
- assert.equal(hit.id,'genie-save');
+ assert.equal(hit.id,'pocket-print');
  const c=await call('get_component',{id:hit.id});
  assert.equal(c.support,undefined);
  for(const firstSupportLocale of ['zh','en']){

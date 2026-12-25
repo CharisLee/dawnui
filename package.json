@@ -8,10 +8,11 @@
   "scripts": {
     "mcp": "node mcp/stdio.mjs",
     "agent:serve": "node mcp/local.mjs",
+    "build:npm": "node scripts/build-npm.mjs",
     "registry": "node scripts/registry.mjs",
     "test": "node --test tests/*.test.mjs",
     "check:exports": "node scripts/check-exports.mjs",
-    "build:site": "node scripts/site-assets.mjs",
+    "build:site": "node scripts/site-assets.mjs && node scripts/build-npm.mjs .site-assets/downloads",
     "build:mcp": "node scripts/worker-assets.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check:mcp": "node scripts/check-worker.mjs",

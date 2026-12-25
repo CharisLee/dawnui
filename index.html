@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="lib/set-12.css">
 <link rel="stylesheet" href="lib/set-13.css">
 <link rel="stylesheet" href="lib/set-14.css">
-<link rel="stylesheet" href="site/site.css?v=pair17">
+<link rel="stylesheet" href="site/site.css?v=free387">
 <link rel="stylesheet" href="site/moss.css">
 <link rel="stylesheet" href="site/library.css?v=agents2"><script>if(!localStorage.getItem("uim-lang"))localStorage.setItem("uim-lang","zh");document.documentElement.dataset.mode=location.hash==="#creative"?"creative":["#apps","#web"].includes(location.hash)?"apps":"parts"</script></head>
 <body data-page="home">
@@ -155,12 +155,24 @@
     <div class="hp-agent" id="agents">
       <div class="hp-block-hd hp-row">
         <div>
-          <p class="hp-kicker">DawnUI / Agents</p>
-          <h2 data-zh="让 AI 助手调用组件" data-en="Use DawnUI with your agent">让 AI 助手调用组件</h2>
+          <p class="hp-kicker">DawnUI / Setup</p>
+          <h2 data-zh="安装与使用组件" data-en="Use DawnUI in your project">安装与使用组件</h2>
         </div>
         <a class="hp-text-link" href="https://github.com/csuyincs-creator/dawnui/blob/main/docs/agents.md"><span data-zh="接入指南" data-en="Setup guide">接入指南</span> ↗</a>
       </div>
       <div class="hp-connect">
+        <div class="hp-method">
+          <h3>npm</h3>
+          <p><a href="downloads/dawnui-0.1.0.tgz" download class="hp-text-link" data-zh="下载 Free 安装包 ↓" data-en="Download Free package ↓">下载 Free 安装包 ↓</a> · <span data-zh="放到项目根目录后运行。需 Node.js 22.13+，支持 React 18+。" data-en="Run from your project folder with the archive inside. Node.js 22.13+, optional React 18+."></span></p>
+          <code id="npm-install">npm install ./dawnui-0.1.0.tgz</code>
+          <button type="button" data-copy-id="npm-install"><span data-zh="复制命令" data-en="Copy command">复制命令</span></button>
+        </div>
+        <div class="hp-method">
+          <h3>CLI</h3>
+          <p data-zh="安装后运行，将可编辑的 HTML 写入 dawnui 文件夹。用 npx dawnui list 查看合集。" data-en="After installation, add editable HTML to the dawnui folder. Run npx dawnui list to browse collections."></p>
+          <code id="cli-add">npx dawnui add cut-room</code>
+          <button type="button" data-copy-id="cli-add"><span data-zh="复制命令" data-en="Copy command">复制命令</span></button>
+        </div>
         <div class="hp-method">
           <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6M8 9l4-4a5 5 0 0 1 7 7l-4 4M16 15l-4 4a5 5 0 0 1-7-7l4-4"/></svg>MCP</h3>
           <p data-zh="在客户端添加远程服务器，粘贴地址，选择 Streamable HTTP 和无认证。" data-en="Add a remote server, paste the URL and choose Streamable HTTP with no authentication."></p>
@@ -355,9 +367,9 @@
 <script src="lib/set-16.js"></script>
 <script src="lib/set-17.js"></script>
 <!-- the website -->
-<script src="site/catalog.js?v=pair17"></script>
-<script src="site/nav.js?v=pair17"></script>
-<script src="site/gallery.js?v=agents1"></script>
+<script src="site/catalog.js?v=free387"></script>
+<script src="site/nav.js?v=free387"></script>
+<script src="site/gallery.js?v=free387"></script>
 <script src="site/home.js?v=agents2"></script>
 <script src="site/moss.js?v=pair17"></script><script src="web/catalog.js?v=analytics10"></script><script src="site/library.js?v=waves"></script>
 </body>

@@ -10,3 +10,5 @@ node_modules/
 .worker-assets/
 
 .site-assets/
+
+.npm-assets/

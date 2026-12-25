@@ -1,0 +1,22 @@
+{
+  "name": "dawnui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "DawnUI Free · searchable interactive HTML components, React embeds and offline CLI",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": "github:csuyincs-creator/dawnui",
+  "homepage": "https://dawnui.csuyincs.dpdns.org/",
+  "engines": {"node": ">=22.13"},
+  "bin": {"dawnui": "cli.mjs"},
+  "exports": {
+    ".": "./index.mjs",
+    "./html/*": "./html/*.mjs",
+    "./react": "./react/index.mjs",
+    "./react/*": "./react/*.mjs",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "peerDependencies": {"react": ">=18"},
+  "peerDependenciesMeta": {"react": {"optional": true}}
+}

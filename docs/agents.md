@@ -14,7 +14,7 @@
 node skills/dawnui/scripts/dawnui.mjs list
 node skills/dawnui/scripts/dawnui.mjs search "像碎纸机一样删除文件"
 node skills/dawnui/scripts/dawnui.mjs search "approval" 09
-node skills/dawnui/scripts/dawnui.mjs export shred-to-delete ./shred-demo.html
+node skills/dawnui/scripts/dawnui.mjs export cut-room ./shred-demo.html
 ```
 
 导出会校验文件摘要，并拒绝覆盖已有文件。组件在 HTML 中独立运行。应用示例和创意站可能依赖其他资源，需使用完整网站。

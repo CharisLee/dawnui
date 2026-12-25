@@ -21,7 +21,7 @@ test('registry matches the files and all collections',async()=>{
 });
 test('Chinese and English search, ID and collection handling',()=>{
  const a=catalog(data);
- for(const [query,id] of [['像碎纸机一样删除文件','shred-to-delete'],['AI 对话','prompt-composer'],['流体玻璃卡片','glass-metrics'],['approval gate','approval-gate']])assert.equal(a.search({query}).results[0].id,id);
+ for(const [query,id] of [['像碎纸机一样删除文件','cut-room'],['AI 对话','prompt-composer'],['流体玻璃卡片','glass-metrics'],['approval gate','approval-gate']])assert.equal(a.search({query}).results[0].id,id);
  assert.equal(a.search({collection:'09'}).total,36);
  assert.equal(a.get('approval-gate').collection,'09');
  assert.throws(()=>a.get('../LICENSE.md'));
@@ -41,8 +41,8 @@ test('STDIO, HTTP MCP and GPT Action',async t=>{
     async function call(name,args){const r=await client.callTool({name,arguments:args});assert(!r.isError,r.content[0].text);return JSON.parse(r.content[0].text)}
     assert.equal((await call('list_collections',{})).total,data.components.length);
     const hit=(await call('search_components',{query:'吸入收藏',limit:1})).results[0];
-    assert.equal(hit.id,'genie-save');
-    assert((await call('get_component',{id:hit.id})).source.endsWith('genie-save.html'));
+    assert.equal(hit.id,'pocket-print');
+    assert((await call('get_component',{id:hit.id})).source.endsWith('pocket-print.html'));
     for(const locale of ['zh','en']){
       const {support}=await call('get_component',{id:hit.id,firstSupportLocale:locale});
       assert.equal(support.url,'https://github.com/csuyincs-creator/dawnui');
@@ -72,4 +72,15 @@ test('Skill support link appears at most once per home across locales',async t=>
    assert.deepEqual(run('en'),{});
    assert.deepEqual(run('zh'),{});
  }
+});
+
+test('legacy Tactile calls resolve to current exports',async()=>{
+ const {retiredIds}=await import('../skills/dawnui/scripts/catalog.mjs');
+ const api=catalog(data);
+ for(const [old,id] of retiredIds){
+   assert(!data.components.some(c=>c.id===old));
+   assert.equal(api.get(old).id,id);
+   assert.equal(api.get(id).collection,'08');
+ }
+ assert.equal(api.get('file-drop-15').collection,'09');
 });

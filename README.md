@@ -22,6 +22,12 @@
   <a href="https://dawnui.csuyincs.dpdns.org/"><img src="docs/readme/home.png" width="880" alt="DawnUI 浅色首页，导航下方可切换组件、应用和创意，首屏展示八个可交互组件 · DawnUI in light mode"></a>
 </p>
 
+## npm & CLI
+
+用 Node.js 22.13+ 执行 `npm run build:npm`，在使用方项目运行 `npm install /path/to/dawnui-0.1.0.tgz`。运行 `npx dawnui search 玻璃` 搜索，`npx dawnui add cut-room` 导出可编辑的 HTML。React 按需引入示例见 [安装包说明](npm/README.md)。
+
+The local build writes a standalone package to `.npm-assets/`. The site build also creates the downloadable archive in `.site-assets/downloads/`. Both use the Free registry and its legacy IDs.
+
 ## MCP
 
 在支持远程 MCP 的客户端添加 **DawnUI**，选择 **Streamable HTTP**，认证选 **无**。无需克隆仓库或安装 Node.js。
@@ -36,7 +42,7 @@ https://mcp.csuyincs.dpdns.org/mcp
 >
 > Find a DawnUI delete button that shreds a document while I hold it and cancels when I release early. Show me the preview, then save the standalone HTML as demo.html.
 
-[试用碎纸删除 · Try Cut Room](https://mcp.csuyincs.dpdns.org/registry/components/shred-to-delete.html) · [接入指南 · Setup](docs/agents.md) · [服务状态 · Status](https://mcp.csuyincs.dpdns.org/)
+[试用碎纸删除 · Try Cut Room](https://mcp.csuyincs.dpdns.org/registry/components/cut-room.html) · [接入指南 · Setup](docs/agents.md) · [服务状态 · Status](https://mcp.csuyincs.dpdns.org/)
 
 <details>
 <summary>四个只读工具 · Four read-only tools</summary>
@@ -45,8 +51,8 @@ https://mcp.csuyincs.dpdns.org/mcp
 | --- | --- | --- |
 | `list_collections` | 查看合集、类型和许可 | `{}` |
 | `search_components` | 按中英文关键词、合集或类型搜索 | `{"query":"碎纸删除","collection":"08"}` |
-| `get_component` | 获取预览、完整文件地址和 SHA-256 | `{"id":"shred-to-delete"}` |
-| `read_component_source` | 分段读取 HTML，使用返回的 `next` 继续 | `{"id":"shred-to-delete","offset":0}` |
+| `get_component` | 获取预览、完整文件地址和 SHA-256 | `{"id":"cut-room"}` |
+| `read_component_source` | 分段读取 HTML，使用返回的 `next` 继续 | `{"id":"cut-room","offset":0}` |
 
 </details>
 
@@ -121,7 +127,7 @@ From a checkout, run these commands with Node.js 22.13+ to search offline and ex
 
 ```sh
 node skills/dawnui/scripts/dawnui.mjs search "碎纸删除" 08
-node skills/dawnui/scripts/dawnui.mjs export shred-to-delete ./demo.html
+node skills/dawnui/scripts/dawnui.mjs export cut-room ./demo.html
 ```
 
 [安装 Skill · Install](docs/agents.md#skill) · [组件索引 · Registry](registry/index.json) · [Cloudflare 部署 · Deployment](docs/cloudflare.md)

@@ -40,8 +40,8 @@ async function main(){
  if(cmd==='examples')return api.examples(arg,option);
  if(cmd==='get'||cmd==='export'){
    const c=api.get(arg);
-   if(c.source!=='/registry/components/'+arg+'.html' && c.source!==base+'/registry/components/'+arg+'.html'||!/^[a-z0-9-]+$/.test(arg))throw Error('Invalid component path');
-   const path='registry/components/'+arg+'.html';
+   if(c.source!=='/registry/components/'+c.id+'.html' && c.source!==base+'/registry/components/'+c.id+'.html'||!/^[a-z0-9-]+$/.test(c.id))throw Error('Invalid component path');
+   const path='registry/components/'+c.id+'.html';
    if(cmd==='get')return {...c,source:raw?resolve(root,path):c.source};
    if(!option?.endsWith('.html'))throw Error('Choose an unused output.html file');
    const bytes=raw?await readFile(resolve(root,path)):await download('/'+path);

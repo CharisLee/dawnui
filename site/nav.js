@@ -30,11 +30,129 @@ const Nav = (() => {
     dn?.classList.toggle('night', dark());
     themeBtn?.setAttribute('aria-checked', dark());
   };
-  themeBtn?.addEventListener('click', () => {
-    const next = dark() ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('dawnui-theme', next);
-    syncTheme();
+  /* MIT License
+
+Copyright (c) 2026 Aashish Kumar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  */
+  // Dither reveal adapted from designeraashish/skills, theme-switch-transitions.
+  const thresholds = (() => {
+    let values = [0];
+    for (let n = 1; n < 8; n *= 2) {
+      const prev = values;
+      values = Array.from({length: 4 * n * n}, (_, i) => {
+        const row = Math.floor(i / (2*n)), col = i % (2*n);
+        return 4 * prev[(row % n)*n + col % n] + [0,2,3,1][2*(row >= n) + (col >= n)];
+      });
+    }
+    return values.map(v => (v + .5) / 64);
+  })();
+
+  function paintBand(canvas, x, y, reach, progress, color) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const cell = 5, band = 105;
+    const edge = progress * reach;
+    const outside = edge + band, inside = Math.max(0, edge - .05 * band);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = color;
+    // Only sample rows and columns intersecting the moving ring.
+    for (let r = 0; r*cell < canvas.height; r++) {
+      const dy = (r + .5)*cell - y;
+      if (Math.abs(dy) > outside) continue;
+      const dx = Math.sqrt(outside*outside - dy*dy);
+      const gap = Math.sqrt(Math.max(0, inside*inside - dy*dy));
+      for (let c = Math.max(0, Math.floor((x-dx)/cell)); c*cell < Math.min(x+dx,canvas.width); c++) {
+        const offset = (c+.5)*cell - x;
+        if (Math.abs(offset) < gap) {
+          c = Math.floor((x+gap)/cell - .5);
+          continue;
+        }
+        const d = (Math.sqrt(offset*offset + dy*dy) - edge) / band;
+        if (d < thresholds[(r%8)*8 + c%8]) ctx.fillRect(c*cell, r*cell, cell, cell);
+      }
+    }
+  }
+
+  async function revealTheme(apply) {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+      return;
+    }
+    const root = document.documentElement;
+    const rect = themeBtn.getBoundingClientRect();
+    const x = rect.left + rect.width/2, y = rect.top + rect.height/2;
+    const width = innerWidth, height = innerHeight;
+    const reach = Math.hypot(Math.max(x,width-x), Math.max(y,height-y)) + 105;
+    let frame, canvas, transition;
+    root.classList.add('du-switching');
+    try {
+      transition = document.startViewTransition(() => {
+        apply();
+        canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.setAttribute('aria-hidden','true');
+        canvas.className = 'du-dither';
+        document.body.append(canvas);
+      });
+      await transition.ready;
+      const clip = r => ({clipPath:'circle('+r+'px at '+x+'px '+y+'px)'});
+      const reveal = root.animate([clip(0),clip(reach)], {
+        duration:650, easing:'cubic-bezier(.65,0,.35,1)', fill:'both',
+        pseudoElement:'::view-transition-new(root)'
+      });
+      const color = getComputedStyle(document.body).backgroundColor;
+      function tick() {
+        const p = reveal.effect.getComputedTiming().progress;
+        if (p == null || reveal.playState === 'finished') return;
+        paintBand(canvas,x,y,reach,p,color);
+        frame = requestAnimationFrame(tick);
+      }
+      tick();
+      await transition.finished;
+    } catch {
+      transition?.skipTransition();
+      apply();
+    } finally {
+      cancelAnimationFrame(frame);
+      canvas?.remove();
+      root.classList.remove('du-switching');
+    }
+  }
+
+  let switching = false, pending = false;
+  themeBtn?.addEventListener('click', async () => {
+    if (switching) { pending = !pending; return; }
+    switching = true;
+    try {
+      do {
+        pending = false;
+        const next = dark() ? 'light' : 'dark';
+        await revealTheme(() => {
+          document.documentElement.dataset.theme = next;
+          syncTheme();
+          try { localStorage.setItem('dawnui-theme',next); } catch {}
+        });
+      } while (pending);
+    } finally { switching = false; }
   });
   sysDark.addEventListener('change', syncTheme); // following the system until a choice is saved
   syncTheme();

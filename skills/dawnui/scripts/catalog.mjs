@@ -1,21 +1,50 @@
+// Resolve links issued before the Tactile title migration. Never list retired IDs.
+export const retiredIds = new Map([["genie-save", "pocket-print"],
+  ["thinking-sphere", "dawn-signal"],
+  ["pull-cord", "after-hours"],
+  ["keycap-press", "on-set"],
+  ["liquid-glass", "prism-dock"],
+  ["crumple-draft", "outtake"],
+  ["glass-lens", "close-up"],
+  ["shred-to-delete", "cut-room"],
+  ["dust-delete", "fade-to-dust"],
+  ["gravity-type", "free-fall"],
+  ["liquid-type", "ink-tide"],
+  ["text-helix", "sea-scroll"],
+  ["copy-stream", "voiceover"],
+  ["squash-zip", "rushes"],
+  ["qr-scan", "viewfinder"],
+  ["file-drop", "ingest"],
+  ["storage-meter", "cut-cache"],
+  ["date-range", "shoot-days"],
+  ["mention-picker", "crew-call"],
+  ["invite-people", "call-sheet"],
+  ["letter-limit", "end-credits"],
+  ["focus-mode", "quiet-on-set"],
+  ["plan-switch", "darkroom-pass"],
+  ["morph-tooltip", "tool-peek"],
+  ["spring-dropdown", "shot-status"],
+  ["morph-island", "live-monitor"],
+  ["goo-thinking", "cue-dots"],
+  ["command-palette", "quick-cut"]]);
 // Same ranking for the CLI, MCP and GPT Actions. No embedding service or API keys.
 const fold = s => String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const aliases={
- 'shred-to-delete':'碎纸机 删除文件 文件粉碎 shredder delete file',
- 'genie-save':'吸入 收藏图片 收起照片 favorite bookmark',
+ 'cut-room':'碎纸机 删除文件 文件粉碎 shredder delete file',
+ 'pocket-print':'吸入 收藏图片 收起照片 favorite bookmark',
  'glass-metrics':'流体玻璃卡片 流动玻璃 fluid glass cards',
  'approval-gate':'审批确认 高风险操作 二次确认 human approval',
  'agent-timeline':'智能体执行过程 任务进度 agent steps',
  'prompt-composer':'聊天输入框 提示词输入 AI chat prompt',
- 'thinking-sphere':'思考粒子球 particle thinking orb',
- 'crumple-draft':'分镜草稿 废纸篓 揉纸团',
+ 'dawn-signal':'思考粒子球 particle thinking orb',
+ 'outtake':'分镜草稿 废纸篓 揉纸团',
 };
 const groups=[
  [/对话|聊天|chatbot|chat ui|ai 助手|ai assistant/,['prompt-composer','agent-timeline','streaming-answer','citation-chips','compare-answers']],
- [/文件管理|file manager/,['file-drop','shred-to-delete','storage-meter']],
- [/智能家居|smart home/,['thermostat','energy-bars','pull-cord']],
+ [/文件管理|file manager/,['ingest','cut-room','cut-cache']],
+ [/智能家居|smart home/,['thermostat','energy-bars','after-hours']],
  [/个人财务|personal finance/,['private-balance','spending-donut','savings-goals']],
- [/作品集|portfolio/,['glass-metrics','genie-save','swatch-fan']],
+ [/作品集|portfolio/,['glass-metrics','pocket-print','swatch-fan']],
 ];
 export function catalog(data, base=''){
  const url=p=>base+p;
@@ -28,7 +57,7 @@ export function catalog(data, base=''){
    return {c,name,tags,body};
  });
  const brief=c=>({id:c.id,zh:c.zh,en:c.en,collection:c.collection,type:c.type,interaction:c.interaction,preview:url(c.preview)});
- const find=id=>data.components.find(c=>c.id===id);
+ const find=id=>data.components.find(c=>c.id===id) || data.components.find(c=>c.id===retiredIds.get(id));
  function search({query='',collection,type,limit=6}={}){
    const q=fold(query);
    const terms=new Set(q.split(' ').filter(Boolean));

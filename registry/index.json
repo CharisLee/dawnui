@@ -5844,8 +5844,8 @@
       ],
       "keywords": "tear-pass tear pass 卡片  tear pass 撕票核销 撕开带齿的票根，入场印章随即落在纸面上。 tear off the stub to stamp a paper ticket. 向右撕下橙色票根，点印章可复原 pull the orange stub right. tap the stamp to undo. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Tear%20Pass",
-      "bytes": 67845,
-      "sha256": "213a5069f42368013531227163fa9b80d891a5fabbddd8a95e85e758daeeca6a",
+      "bytes": 67839,
+      "sha256": "ef02c9105c86293613938a4bbdc8ba0ccf0889813ed563a3c782231e8cc560b9",
       "source": "/registry/components/tear-pass.html"
     },
     {
@@ -5868,8 +5868,8 @@
       ],
       "keywords": "wave-fader wave fader 输入  wave fader 潮汐音量 水面随音量刻度起伏，静音后能恢复原来的水位。 a volume slider with a moving waterline and a mute button. 上下滑动调节水位，点扬声器静音或恢复 slide vertically. tap the speaker to mute or restore. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Wave%20Fader",
-      "bytes": 33034,
-      "sha256": "77439b79798c2afe5152ca528a6b3fdfe5d973471e88be4539f73255e133bc43",
+      "bytes": 33028,
+      "sha256": "8693aec083f92c6ebed70ac5a802d85b8c0c7b9a594167618a99f9e7ce33c81c",
       "source": "/registry/components/wave-fader.html"
     },
     {
@@ -5892,8 +5892,8 @@
       ],
       "keywords": "swatch-fan swatch fan 输入  swatch fan 折扇色卡 扇形展开的色卡，选中色片后可复制十六进制色值。 a folding fan of paint samples with copyable hex colors. 点选或横滑挑色，点色值复制，点铆钉收拢 swipe to pick a color. tap the hex to copy or the pin to fold. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Swatch%20Fan",
-      "bytes": 33296,
-      "sha256": "cb53034b4e165c5bb85bfc90d711494a9af63bda86a6aeb59d4168bbeb25d7bc",
+      "bytes": 33290,
+      "sha256": "e90abffa35ab7d049541dff2843bceb9c756a6cd5e50d15e0e6b46387f85533c",
       "source": "/registry/components/swatch-fan.html"
     },
     {
@@ -5916,8 +5916,8 @@
       ],
       "keywords": "iris-lock iris lock 按钮  iris lock 光圈密匣 按住时光圈叶片旋开，松手就遮住示例密钥。 a mechanical iris that reveals a sample code while held. 按住光圈查看示例密钥，松开立即遮住 hold the iris to reveal the demo code, then release. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Iris%20Lock",
-      "bytes": 32513,
-      "sha256": "bc406045cb3ffed09559e377169450653d774137c1769feaaeb4d16eec31d9c1",
+      "bytes": 32507,
+      "sha256": "c233a60f807740b57f6371b8a4048a67ac57319695af9deb05d42ad19ac48b52",
       "source": "/registry/components/iris-lock.html"
     },
     {
@@ -5940,8 +5940,8 @@
       ],
       "keywords": "sling-send sling send 按钮  sling send 弹弓发送 纸飞机向后蓄力，松手飞出，模拟发送一条短消息。 a paper plane springs forward to simulate sending a message. 编辑短句，把纸飞机向左拉开后松手发射 edit the text, pull the plane left and let go. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Sling%20Send",
-      "bytes": 32940,
-      "sha256": "caffc98329516854298ef57ec52ba87328809fdec4f19bac0c43bb61473a9d95",
+      "bytes": 32934,
+      "sha256": "2c4b68c3317eb3aa4d825f8ebe063e618d6638a2a61a9ffdf95902234b29f4ab",
       "source": "/registry/components/sling-send.html"
     },
     {
@@ -5964,8 +5964,8 @@
       ],
       "keywords": "spring-order spring order 卡片  snap stack 磁吸排序 拖动任务时相邻卡片让位，松手后吸附到新位置。 tasks slide aside and snap into a new order as you drag. 拖动手柄重新排序，点击圆圈勾选任务 drag the handles to sort. tap a circle to check off a task. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Snap%20Stack",
-      "bytes": 31345,
-      "sha256": "fa59c76122f8ef88bf62bab5cb193d45d57af86366fed885bd8df712c03efac2",
+      "bytes": 31339,
+      "sha256": "9c04f1b4174854d03df7245fd1d4967da5f5ef79df7fef2a67b73b9d7f7dccda",
       "source": "/registry/components/spring-order.html"
     },
     {
@@ -5988,8 +5988,8 @@
       ],
       "keywords": "tracking-wheel tracking wheel 文字  type wheel 字距滚尺 带惯性的刻度尺实时改变字母间距。 a ruler with momentum adjusts the spacing between letters. 左右拨动刻度调整字距，双击数字归零 drag horizontally and double-tap the number to reset. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Type%20Wheel",
-      "bytes": 32270,
-      "sha256": "5bfecc71429c1efd47c6e65e38e45df7f4258e8d81af35fc7e2a3d8f6ec9f337",
+      "bytes": 32264,
+      "sha256": "9c2ba67772c6738fe7b41227248de67474bb65622832d6c933f82ea9473cac86",
       "source": "/registry/components/tracking-wheel.html"
     },
     {
@@ -6012,12 +6012,12 @@
       ],
       "keywords": "constellation-rating constellation rating 输入  star dust 星砂评分 选中半星或整星，松手时星光从指尖散开。 half-star ratings with a burst of sparks on release. 点击或滑动打分，支持半星，点数值清空 click or swipe to rate. tap the score to clear it. motion lab 动效实验室 新增",
       "preview": "/components/?set=14&q=Star%20Dust",
-      "bytes": 31737,
-      "sha256": "2d90a9d756d0a5593794ba1829154a570c97a23feed42887e28265d6760de088",
+      "bytes": 31731,
+      "sha256": "fcbe030da9a5aa56a20fa646993da8c2aefbc3bd4c5f3a3094d4856b9edd232a",
       "source": "/registry/components/constellation-rating.html"
     },
     {
-      "id": "genie-save",
+      "id": "pocket-print",
       "zh": "吸入收藏",
       "en": "Pocket Print",
       "collection": "08",
@@ -6034,15 +6034,15 @@
         "Pull the print down or tap the heart to save and retrieve.",
         "下拉画片或点收藏，再点一次取回"
       ],
-      "keywords": "genie-save genie save 按钮  pocket print 吸入收藏 画片弯曲着吸进收藏按钮，再次点击展开原图。 a print bends into a bookmark and unfolds when retrieved. 下拉画片或点收藏，再点一次取回 pull the print down or tap the heart to save and retrieve. motion lab 动效实验室",
+      "keywords": "pocket-print pocket print 按钮  pocket print 吸入收藏 画片弯曲着吸进收藏按钮，再次点击展开原图。 a print bends into a bookmark and unfolds when retrieved. 下拉画片或点收藏，再点一次取回 pull the print down or tap the heart to save and retrieve. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Pocket%20Print",
       "bytes": 146799,
-      "sha256": "92b67e28fa58a2c2e03de6b40183e1a978f26267d37944abf8c3d21ad2d38f95",
-      "source": "/registry/components/genie-save.html"
+      "sha256": "f8c65721f851055a39d17ff3ac853c3468a1666d17369ea43575bf192ce35481",
+      "source": "/registry/components/pocket-print.html"
     },
     {
-      "id": "thinking-sphere",
-      "zh": "思考粒子",
+      "id": "dawn-signal",
+      "zh": "晨光粒阵",
       "en": "Dawn Signal",
       "collection": "08",
       "set": "14",
@@ -6058,14 +6058,14 @@
         "Drag to rotate. Tap to switch between the sphere and text.",
         "拖动旋转，点击让粒子聚成文字"
       ],
-      "keywords": "thinking-sphere thinking sphere ai  dawn signal 思考粒子 旋转粒子球，轻点让散开的光点聚成文字。 an orbiting particle cloud that gathers into a word. 拖动旋转，点击让粒子聚成文字 drag to rotate. tap to switch between the sphere and text. motion lab 动效实验室",
+      "keywords": "dawn-signal dawn signal ai  dawn signal 晨光粒阵 旋转粒子球，轻点让散开的光点聚成文字。 an orbiting particle cloud that gathers into a word. 拖动旋转，点击让粒子聚成文字 drag to rotate. tap to switch between the sphere and text. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Dawn%20Signal",
-      "bytes": 31065,
-      "sha256": "9c39fb82f95b7397e30e8300933c6ad79f3a4a688e1a7150c66340386386d886",
-      "source": "/registry/components/thinking-sphere.html"
+      "bytes": 31055,
+      "sha256": "bec02c601f8ec8635e42aa301844594478df9120237c3f0b5d1bc196d98e285c",
+      "source": "/registry/components/dawn-signal.html"
     },
     {
-      "id": "pull-cord",
+      "id": "after-hours",
       "zh": "拉绳吊灯",
       "en": "After Hours",
       "collection": "08",
@@ -6082,14 +6082,14 @@
         "Pull and release the cord, or tap the shade.",
         "拉动灯绳松手，或轻点灯罩开关灯光"
       ],
-      "keywords": "pull-cord pull cord 按钮  after hours 拉绳吊灯 吊灯的拉绳随手指摆动，释放后灯光渐亮或熄灭。 a swinging cord turns a pendant lamp on and off. 拉动灯绳松手，或轻点灯罩开关灯光 pull and release the cord, or tap the shade. motion lab 动效实验室",
+      "keywords": "after-hours after hours 按钮  after hours 拉绳吊灯 吊灯的拉绳随手指摆动，释放后灯光渐亮或熄灭。 a swinging cord turns a pendant lamp on and off. 拉动灯绳松手，或轻点灯罩开关灯光 pull and release the cord, or tap the shade. motion lab 动效实验室",
       "preview": "/components/?set=14&q=After%20Hours",
-      "bytes": 32426,
-      "sha256": "0f50302707ba8b87d20bc90333ba6d3cfc18aca2cb480368ccaac78caa4dfc4b",
-      "source": "/registry/components/pull-cord.html"
+      "bytes": 32422,
+      "sha256": "4516233cfdde5d2f05f4fe072a3b31af1e9286b30c7ca43585530653ce56e4ae",
+      "source": "/registry/components/after-hours.html"
     },
     {
-      "id": "keycap-press",
+      "id": "on-set",
       "zh": "开拍键帽",
       "en": "On Set",
       "collection": "08",
@@ -6106,15 +6106,15 @@
         "Press three times to start recording. Press again to reset.",
         "按下三次喊出开拍口令，再按重来"
       ],
-      "keywords": "keycap-press keycap press 按钮 机械键帽 on set 开拍键帽 键帽随按压下沉，依次打出片场开拍口令。 a recording key that counts down to the start of a take. 按下三次喊出开拍口令，再按重来 press three times to start recording. press again to reset. motion lab 动效实验室",
+      "keywords": "on-set on set 按钮 机械键帽 on set 开拍键帽 键帽随按压下沉，依次打出片场开拍口令。 a recording key that counts down to the start of a take. 按下三次喊出开拍口令，再按重来 press three times to start recording. press again to reset. motion lab 动效实验室",
       "preview": "/components/?set=14&q=On%20Set",
-      "bytes": 30344,
-      "sha256": "f9aa870310f69a7e87859a2aa783c8925f89e5462d47332f6da738345d81a80e",
-      "source": "/registry/components/keycap-press.html"
+      "bytes": 30332,
+      "sha256": "a35a605117749600fbbbcc8a6b6dbb14dd8c83a591fabda8d6d8b58b4c820076",
+      "source": "/registry/components/on-set.html"
     },
     {
-      "id": "liquid-glass",
-      "zh": "液态导航",
+      "id": "prism-dock",
+      "zh": "棱镜片栏",
       "en": "Prism Dock",
       "collection": "08",
       "set": "14",
@@ -6130,14 +6130,14 @@
         "Drag across the icons and release to select a tab.",
         "按住滑过图标，松手吸附到选中的位置"
       ],
-      "keywords": "liquid-glass liquid glass 导航  prism dock 液态导航 滑动玻璃透镜放大导航图标，松手后自动吸附。 a glass lens magnifies icons as it slides along a dock. 按住滑过图标，松手吸附到选中的位置 drag across the icons and release to select a tab. motion lab 动效实验室",
+      "keywords": "prism-dock prism dock 导航  prism dock 棱镜片栏 滑动玻璃透镜放大导航图标，松手后自动吸附。 a glass lens magnifies icons as it slides along a dock. 按住滑过图标，松手吸附到选中的位置 drag across the icons and release to select a tab. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Prism%20Dock",
-      "bytes": 166503,
-      "sha256": "ca76f41e12438b4b52573179b630fa5cd7bcbdf87d8ebedf9fa41a851bbaa9af",
-      "source": "/registry/components/liquid-glass.html"
+      "bytes": 166497,
+      "sha256": "29151598f5913ac73c0207fd645664cafd2c6d258cbc94e6f645ef9f6254a61e",
+      "source": "/registry/components/prism-dock.html"
     },
     {
-      "id": "crumple-draft",
+      "id": "outtake",
       "zh": "分镜废稿",
       "en": "Outtake",
       "collection": "08",
@@ -6154,15 +6154,15 @@
         "Hold and drag the page to the bin, or tap to discard and undo.",
         "长按纸张拖进纸篓，点下方按钮删除或撤销"
       ],
-      "keywords": "crumple-draft crumple draft 卡片 揉纸丢弃 outtake 分镜废稿 分镜稿揉成纸团落入纸篓，撤销时重新舒展。 a crumpled storyboard page that can be rescued from the bin. 长按纸张拖进纸篓，点下方按钮删除或撤销 hold and drag the page to the bin, or tap to discard and undo. motion lab 动效实验室",
+      "keywords": "outtake outtake 卡片 揉纸丢弃 outtake 分镜废稿 分镜稿揉成纸团落入纸篓，撤销时重新舒展。 a crumpled storyboard page that can be rescued from the bin. 长按纸张拖进纸篓，点下方按钮删除或撤销 hold and drag the page to the bin, or tap to discard and undo. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Outtake",
-      "bytes": 35723,
-      "sha256": "ca262d7152d042f3b22664f62be65db02bab0e22f22270394180cfdb71cc2ab2",
-      "source": "/registry/components/crumple-draft.html"
+      "bytes": 35685,
+      "sha256": "9e508437d612097a6d5307526c49921e3c32fc585606a1fef66cc56da7f8d399",
+      "source": "/registry/components/outtake.html"
     },
     {
-      "id": "glass-lens",
-      "zh": "光学透镜",
+      "id": "close-up",
+      "zh": "微距取景",
       "en": "Close Up",
       "collection": "08",
       "set": "14",
@@ -6178,14 +6178,14 @@
         "Move the lens over the image. Tap to change magnification.",
         "在画面上移动透镜，点击切换倍率"
       ],
-      "keywords": "glass-lens glass lens 卡片  close up 光学透镜 移动圆形光学透镜，在同一幅画里切换观察倍率。 a movable magnifying glass reveals details in a print. 在画面上移动透镜，点击切换倍率 move the lens over the image. tap to change magnification. motion lab 动效实验室",
+      "keywords": "close-up close up 卡片  close up 微距取景 移动圆形光学透镜，在同一幅画里切换观察倍率。 a movable magnifying glass reveals details in a print. 在画面上移动透镜，点击切换倍率 move the lens over the image. tap to change magnification. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Close%20Up",
-      "bytes": 136425,
-      "sha256": "dc8bb5c088502f20d77b87b197ce3fd347d255f2abad1e423bbb301d1185224d",
-      "source": "/registry/components/glass-lens.html"
+      "bytes": 136391,
+      "sha256": "ec281fbdf793fb0500ff503928fe9ead955cc83cf57c8d65d040228eba7660ae",
+      "source": "/registry/components/close-up.html"
     },
     {
-      "id": "shred-to-delete",
+      "id": "cut-room",
       "zh": "碎纸删除",
       "en": "Cut Room",
       "collection": "08",
@@ -6202,14 +6202,14 @@
         "Hold to shred the file. Release early to rewind.",
         "按住将文件切成纸条，松手回卷"
       ],
-      "keywords": "shred-to-delete shred to delete 按钮  cut room 碎纸删除 按住删除时纸面逐渐切成细条，中途松手就回卷。 a file feeds through a shredder as long as you hold the button. 按住将文件切成纸条，松手回卷 hold to shred the file. release early to rewind. motion lab 动效实验室",
+      "keywords": "cut-room cut room 按钮  cut room 碎纸删除 按住删除时纸面逐渐切成细条，中途松手就回卷。 a file feeds through a shredder as long as you hold the button. 按住将文件切成纸条，松手回卷 hold to shred the file. release early to rewind. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Cut%20Room",
-      "bytes": 125315,
-      "sha256": "a55e570781c6c591d3e1ddb1d71a73cb2d1612fa3f70356c121f193652524ec4",
-      "source": "/registry/components/shred-to-delete.html"
+      "bytes": 125276,
+      "sha256": "6402bd4ad0a0bbda8d6dfcf907e0e1d2209ae5024e2b019ff342061220ead46c",
+      "source": "/registry/components/cut-room.html"
     },
     {
-      "id": "dust-delete",
+      "id": "fade-to-dust",
       "zh": "片场短讯",
       "en": "Fade to Dust",
       "collection": "08",
@@ -6226,15 +6226,15 @@
         "Tap to delete the message and tap again to undo.",
         "点击删除消息，再点撤销让碎屑聚合"
       ],
-      "keywords": "dust-delete dust delete 卡片 消息消散 fade to dust 片场短讯 片场消息化成碎屑，撤销时碎屑重新拼回原位。 a message scatters like dust and reforms on undo. 点击删除消息，再点撤销让碎屑聚合 tap to delete the message and tap again to undo. motion lab 动效实验室",
+      "keywords": "fade-to-dust fade to dust 卡片 消息消散 fade to dust 片场短讯 片场消息化成碎屑，撤销时碎屑重新拼回原位。 a message scatters like dust and reforms on undo. 点击删除消息，再点撤销让碎屑聚合 tap to delete the message and tap again to undo. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Fade%20to%20Dust",
-      "bytes": 42259,
-      "sha256": "95acb4fae04bfb0066d0a09509f037112cb412a89b4ae605c7cf3261c6312aba",
-      "source": "/registry/components/dust-delete.html"
+      "bytes": 42228,
+      "sha256": "0d060fa446ebb8be39e6c313f4a7e8cfbad9fecdcdf0060b9138f8bf6ff5fca9",
+      "source": "/registry/components/fade-to-dust.html"
     },
     {
-      "id": "gravity-type",
-      "zh": "重力字场",
+      "id": "free-fall",
+      "zh": "坠字片头",
       "en": "Free Fall",
       "collection": "08",
       "set": "14",
@@ -6250,15 +6250,15 @@
         "Tap to scatter or reset. Drag and throw a letter.",
         "点击散落或归位，抓住字母可以抛掷"
       ],
-      "keywords": "gravity-type gravity type 文字  free fall 重力字场 字母随重力散落、碰撞，还可以逐个抓起抛出。 letters fall, collide and settle under gravity. 点击散落或归位，抓住字母可以抛掷 tap to scatter or reset. drag and throw a letter. motion lab 动效实验室",
+      "keywords": "free-fall free fall 文字  free fall 坠字片头 字母随重力散落、碰撞，还可以逐个抓起抛出。 letters fall, collide and settle under gravity. 点击散落或归位，抓住字母可以抛掷 tap to scatter or reset. drag and throw a letter. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Free%20Fall",
-      "bytes": 32556,
-      "sha256": "7eebaf99a0de1c57b0fc8b25bc9d1ad0c1ee0b7cc566e49a82352c5c5792f06b",
-      "source": "/registry/components/gravity-type.html"
+      "bytes": 32547,
+      "sha256": "a2b9c5728b3c5386bd278de055cabcd0fd1c06d62fc79a0cc8cd3528e2bda015",
+      "source": "/registry/components/free-fall.html"
     },
     {
-      "id": "liquid-type",
-      "zh": "熔字",
+      "id": "ink-tide",
+      "zh": "潮墨字浪",
       "en": "Ink Tide",
       "collection": "08",
       "set": "14",
@@ -6274,15 +6274,15 @@
         "Tap to change words or swipe to create ripples.",
         "点按换词，左右划过字面形成波纹"
       ],
-      "keywords": "liquid-type liquid type 文字  ink tide 熔字 手指划过文字时，笔画像水波一样起伏。 words ripple like liquid under your finger. 点按换词，左右划过字面形成波纹 tap to change words or swipe to create ripples. motion lab 动效实验室",
+      "keywords": "ink-tide ink tide 文字  ink tide 潮墨字浪 手指划过文字时，笔画像水波一样起伏。 words ripple like liquid under your finger. 点按换词，左右划过字面形成波纹 tap to change words or swipe to create ripples. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Ink%20Tide",
-      "bytes": 30934,
-      "sha256": "824b82cd0318930aa2471c664edaa8dc7d945e73b17db69c7213c289e3a7cfc2",
-      "source": "/registry/components/liquid-type.html"
+      "bytes": 30931,
+      "sha256": "37562e2dba6a5e17fd703bdfc5095efec648f67c7985fd9cb7360ec055147aa1",
+      "source": "/registry/components/ink-tide.html"
     },
     {
-      "id": "text-helix",
-      "zh": "螺旋排字",
+      "id": "sea-scroll",
+      "zh": "海风卷轴",
       "en": "Sea Scroll",
       "collection": "08",
       "set": "14",
@@ -6298,14 +6298,14 @@
         "Drag sideways to rotate. Tap to unfold.",
         "横向拖动旋转，点击展开成段落"
       ],
-      "keywords": "text-helix text helix 文字  sea scroll 螺旋排字 文字沿螺旋排列，展开后回到可读的段落。 a rotating helix of type unrolls into a paragraph. 横向拖动旋转，点击展开成段落 drag sideways to rotate. tap to unfold. motion lab 动效实验室",
+      "keywords": "sea-scroll sea scroll 文字  sea scroll 海风卷轴 文字沿螺旋排列，展开后回到可读的段落。 a rotating helix of type unrolls into a paragraph. 横向拖动旋转，点击展开成段落 drag sideways to rotate. tap to unfold. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Sea%20Scroll",
-      "bytes": 30253,
-      "sha256": "240d78a8da5e88b014d83ad9ca17fba67ad8f9260cf789d9be1a31dab7854f07",
-      "source": "/registry/components/text-helix.html"
+      "bytes": 30247,
+      "sha256": "56739ad48df4c955c574558dc0eebf643927e4a4453e3be8e1da5891bd297ced",
+      "source": "/registry/components/sea-scroll.html"
     },
     {
-      "id": "copy-stream",
+      "id": "voiceover",
       "zh": "摘录旁白",
       "en": "Voiceover",
       "collection": "08",
@@ -6322,14 +6322,14 @@
         "Tap the copy button to copy the quote.",
         "点击复制，字母会依次飞入剪贴板"
       ],
-      "keywords": "copy-stream copy stream 文字 流动复制 voiceover 摘录旁白 复制旁白时，字母逐个飞向剪贴板按钮。 individual letters fly into the clipboard as the quote is copied. 点击复制，字母会依次飞入剪贴板 tap the copy button to copy the quote. motion lab 动效实验室",
+      "keywords": "voiceover voiceover 文字 流动复制 voiceover 摘录旁白 复制旁白时，字母逐个飞向剪贴板按钮。 individual letters fly into the clipboard as the quote is copied. 点击复制，字母会依次飞入剪贴板 tap the copy button to copy the quote. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Voiceover",
-      "bytes": 65504,
-      "sha256": "293b75011649b84f534d8bc67baaa2385e9a2d3601743195750f90b5bd7f26f8",
-      "source": "/registry/components/copy-stream.html"
+      "bytes": 65496,
+      "sha256": "b79f7ad148b0bfcc8b3b806d210dde05f217d3dbe8b0bede783b5e13ef6cf6c0",
+      "source": "/registry/components/voiceover.html"
     },
     {
-      "id": "squash-zip",
+      "id": "rushes",
       "zh": "打包素材",
       "en": "Rushes",
       "collection": "08",
@@ -6346,15 +6346,15 @@
         "Tap or drag vertically to pack and unpack the stack.",
         "点击收拢或展开，也可以上下拖动"
       ],
-      "keywords": "squash-zip squash zip 卡片 压缩文件 rushes 打包素材 一摞素材卡片折叠成压缩包，展开时恢复堆叠。 a stack of production files folds into a zip archive. 点击收拢或展开，也可以上下拖动 tap or drag vertically to pack and unpack the stack. motion lab 动效实验室",
+      "keywords": "rushes rushes 卡片 压缩文件 rushes 打包素材 一摞素材卡片折叠成压缩包，展开时恢复堆叠。 a stack of production files folds into a zip archive. 点击收拢或展开，也可以上下拖动 tap or drag vertically to pack and unpack the stack. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Rushes",
-      "bytes": 30355,
-      "sha256": "d390cc85bda9ae9bd6cd266ca5dd2dad4ab77c2d55cb3096e186ebca77a8b2d5",
-      "source": "/registry/components/squash-zip.html"
+      "bytes": 30345,
+      "sha256": "bc6be0dd6a09082981b6cabc2686a21864bd3bd6726240bf2f1955ae9742a207",
+      "source": "/registry/components/rushes.html"
     },
     {
-      "id": "qr-scan",
-      "zh": "扫码识别",
+      "id": "viewfinder",
+      "zh": "入场取景框",
       "en": "Viewfinder",
       "collection": "08",
       "set": "14",
@@ -6370,14 +6370,14 @@
         "Tap the QR code to scan, then open the DawnUI link.",
         "点击扫过二维码，识别后可打开 DawnUI"
       ],
-      "keywords": "qr-scan qr scan 卡片  viewfinder 扫码识别 扫描线扫过示例二维码，识别后展开主页链接。 a scanning beam turns a sample qr code into a link. 点击扫过二维码，识别后可打开 dawnui tap the qr code to scan, then open the dawnui link. motion lab 动效实验室",
+      "keywords": "viewfinder viewfinder 卡片  viewfinder 入场取景框 扫描线扫过示例二维码，识别后展开主页链接。 a scanning beam turns a sample qr code into a link. 点击扫过二维码，识别后可打开 dawnui tap the qr code to scan, then open the dawnui link. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Viewfinder",
-      "bytes": 32645,
-      "sha256": "76cbfe646a559ae124d804a27f9f08215ed12ddc85cc3f34b208261cb961f7ea",
-      "source": "/registry/components/qr-scan.html"
+      "bytes": 31466,
+      "sha256": "24f504576c7c7c5d4d149d1879cb1b889f21dfbe646941feccb3ca5dc62bebd6",
+      "source": "/registry/components/viewfinder.html"
     },
     {
-      "id": "file-drop",
+      "id": "ingest",
       "zh": "素材投递",
       "en": "Ingest",
       "collection": "08",
@@ -6394,15 +6394,15 @@
         "Choose or drop a file. It stays on your device.",
         "点击选取或拖入文件，仅读取到本机"
       ],
-      "keywords": "file-drop file drop 输入 文件投递 ingest 素材投递 拖入素材后显示读取进度，文件只在本机处理。 a local file drop target with progress feedback. 点击选取或拖入文件，仅读取到本机 choose or drop a file. it stays on your device. motion lab 动效实验室",
+      "keywords": "ingest ingest 输入 文件投递 ingest 素材投递 拖入素材后显示读取进度，文件只在本机处理。 a local file drop target with progress feedback. 点击选取或拖入文件，仅读取到本机 choose or drop a file. it stays on your device. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Ingest",
-      "bytes": 31992,
-      "sha256": "5ea00f6604be85601a8a013074bc1cf823a3e0e2605d298d4e0a216b4347c53d",
-      "source": "/registry/components/file-drop.html"
+      "bytes": 31983,
+      "sha256": "9341eb4b087744a6e788e14bd5a2c0bde96d3d594c4c42ff517a935d19a1cd7a",
+      "source": "/registry/components/ingest.html"
     },
     {
-      "id": "storage-meter",
-      "zh": "空间清理",
+      "id": "cut-cache",
+      "zh": "清理片库",
       "en": "Cut Cache",
       "collection": "08",
       "set": "14",
@@ -6418,14 +6418,14 @@
         "Select a category to clear or restore its sample cache.",
         "选分类清理示例缓存，容量条跟着变化"
       ],
-      "keywords": "storage-meter storage meter 卡片  cut cache 空间清理 按分类清理示例缓存，彩色容量条同步收缩。 a segmented storage bar responds to clearing sample files. 选分类清理示例缓存，容量条跟着变化 select a category to clear or restore its sample cache. motion lab 动效实验室",
+      "keywords": "cut-cache cut cache 卡片  cut cache 清理片库 按分类清理示例缓存，彩色容量条同步收缩。 a segmented storage bar responds to clearing sample files. 选分类清理示例缓存，容量条跟着变化 select a category to clear or restore its sample cache. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Cut%20Cache",
-      "bytes": 30812,
-      "sha256": "5f1842f05bd61c812d83b9e1fbd52c870c8c5e3643a40f38ba6a38f19d4f5798",
-      "source": "/registry/components/storage-meter.html"
+      "bytes": 30802,
+      "sha256": "b62318502fd39e5518451736746b18e160a1d2c344fdcb542b6a3b22d9f8692a",
+      "source": "/registry/components/cut-cache.html"
     },
     {
-      "id": "date-range",
+      "id": "shoot-days",
       "zh": "拍摄档期",
       "en": "Shoot Days",
       "collection": "08",
@@ -6442,14 +6442,14 @@
         "Tap two dates or drag across days. Change months as needed.",
         "点两次或拖选起止日期，支持跨月选择"
       ],
-      "keywords": "date-range date range 输入 日期区间 shoot days 拍摄档期 在拍摄日历里圈选连续日期，跨月也能计算天数。 a production calendar that spans month boundaries. 点两次或拖选起止日期，支持跨月选择 tap two dates or drag across days. change months as needed. motion lab 动效实验室",
+      "keywords": "shoot-days shoot days 输入 日期区间 shoot days 拍摄档期 在拍摄日历里圈选连续日期，跨月也能计算天数。 a production calendar that spans month boundaries. 点两次或拖选起止日期，支持跨月选择 tap two dates or drag across days. change months as needed. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Shoot%20Days",
-      "bytes": 33240,
-      "sha256": "66b3eec8119b4f9c4bd78a734111ba8aa8c1980a8cbf77f136f0bc4dd174a9b6",
-      "source": "/registry/components/date-range.html"
+      "bytes": 33234,
+      "sha256": "9a4630e46b5cabe94a66a31739c4069cf9de3d81dca4245be8f79db5a0865ebd",
+      "source": "/registry/components/shoot-days.html"
     },
     {
-      "id": "mention-picker",
+      "id": "crew-call",
       "zh": "点名留言",
       "en": "Crew Call",
       "collection": "08",
@@ -6466,14 +6466,14 @@
         "Type @ to search. Use the arrow keys and Enter to select.",
         "输入 @ 搜索，方向键选择，回车确认"
       ],
-      "keywords": "mention-picker mention picker 输入 提及成员 crew call 点名留言 在留言里输入 @ 唤出剧组名单，按人名或岗位筛选。 an inline mention menu for tagging a crew member. 输入 @ 搜索，方向键选择，回车确认 type @ to search. use the arrow keys and enter to select. motion lab 动效实验室",
+      "keywords": "crew-call crew call 输入 提及成员 crew call 点名留言 在留言里输入 @ 唤出剧组名单，按人名或岗位筛选。 an inline mention menu for tagging a crew member. 输入 @ 搜索，方向键选择，回车确认 type @ to search. use the arrow keys and enter to select. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Crew%20Call",
-      "bytes": 135962,
-      "sha256": "f55161f099903201e725b6b7c2304c5e9811a2ffca56780756cd1389ef370c25",
-      "source": "/registry/components/mention-picker.html"
+      "bytes": 135936,
+      "sha256": "1fc36c4c85856121e3ca4a935ed485389095092f695632d9e19882bb1457e51d",
+      "source": "/registry/components/crew-call.html"
     },
     {
-      "id": "invite-people",
+      "id": "call-sheet",
       "zh": "剧组邀请",
       "en": "Call Sheet",
       "collection": "08",
@@ -6490,14 +6490,14 @@
         "Enter an email to add a demo member. Tap a face to remove it.",
         "输入邮箱加入示例剧组，点击头像可移除"
       ],
-      "keywords": "invite-people invite people 输入 协作邀请 call sheet 剧组邀请 填写邮箱后头像加入示例剧组，点击头像即可移除。 a local invitation form that adds and removes crew portraits. 输入邮箱加入示例剧组，点击头像可移除 enter an email to add a demo member. tap a face to remove it. motion lab 动效实验室",
+      "keywords": "call-sheet call sheet 输入 协作邀请 call sheet 剧组邀请 填写邮箱后头像加入示例剧组，点击头像即可移除。 a local invitation form that adds and removes crew portraits. 输入邮箱加入示例剧组，点击头像可移除 enter an email to add a demo member. tap a face to remove it. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Call%20Sheet",
-      "bytes": 134674,
-      "sha256": "395bd8cf5d64ec9f8eefe1a1686634a8489f545873bdd5e9b421b089854f5083",
-      "source": "/registry/components/invite-people.html"
+      "bytes": 134655,
+      "sha256": "1ff40b2b2de9f540a94517d62db1b3c0c58cc72d3ccf853ff6245b660cda8892",
+      "source": "/registry/components/call-sheet.html"
     },
     {
-      "id": "letter-limit",
+      "id": "end-credits",
       "zh": "片尾旁白",
       "en": "End Credits",
       "collection": "08",
@@ -6514,14 +6514,14 @@
         "Type more than 24 characters to see the extras fall away.",
         "试着超过 24 字，多出的字符会掉落"
       ],
-      "keywords": "letter-limit letter limit 输入 字数边界 end credits 片尾旁白 输入片尾旁白时，超出字数限制的字符从文本框掉落。 a text counter sheds characters beyond the limit. 试着超过 24 字，多出的字符会掉落 type more than 24 characters to see the extras fall away. motion lab 动效实验室",
+      "keywords": "end-credits end credits 输入 字数边界 end credits 片尾旁白 输入片尾旁白时，超出字数限制的字符从文本框掉落。 a text counter sheds characters beyond the limit. 试着超过 24 字，多出的字符会掉落 type more than 24 characters to see the extras fall away. motion lab 动效实验室",
       "preview": "/components/?set=14&q=End%20Credits",
-      "bytes": 31264,
-      "sha256": "a70cd9d1690f2fd21e5f39db414febfb2c6a0caa5cf924e5766cb634c0a00416",
-      "source": "/registry/components/letter-limit.html"
+      "bytes": 31252,
+      "sha256": "f339a17245773ac00b88c60300da21ce635aa805b0db483eb186bae8cd96bb08",
+      "source": "/registry/components/end-credits.html"
     },
     {
-      "id": "focus-mode",
+      "id": "quiet-on-set",
       "zh": "片场静音",
       "en": "Quiet on Set",
       "collection": "08",
@@ -6538,14 +6538,14 @@
         "Toggle quiet mode to hide or restore the notifications.",
         "拨动开关收起通知，再次关闭逐条展开"
       ],
-      "keywords": "focus-mode focus mode 卡片 专注模式 quiet on set 片场静音 开关拨动后，三条片场通知依次收拢或展开。 a quiet mode switch stacks and restores notifications. 拨动开关收起通知，再次关闭逐条展开 toggle quiet mode to hide or restore the notifications. motion lab 动效实验室",
+      "keywords": "quiet-on-set quiet on set 卡片 专注模式 quiet on set 片场静音 开关拨动后，三条片场通知依次收拢或展开。 a quiet mode switch stacks and restores notifications. 拨动开关收起通知，再次关闭逐条展开 toggle quiet mode to hide or restore the notifications. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Quiet%20on%20Set",
-      "bytes": 67303,
-      "sha256": "d895816803b09930cb72e1ac0227ee3b4a15674f2c326d0780d11f310e069948",
-      "source": "/registry/components/focus-mode.html"
+      "bytes": 67289,
+      "sha256": "d431ccc8080b03b2a298e7b1db7f975274fc25c3cee2022badee6d00a5e80e9d",
+      "source": "/registry/components/quiet-on-set.html"
     },
     {
-      "id": "plan-switch",
+      "id": "darkroom-pass",
       "zh": "暗房通行证",
       "en": "Darkroom Pass",
       "collection": "08",
@@ -6562,15 +6562,15 @@
         "Slide between billing periods. Tap below to try the plan.",
         "滑动切换结算周期，点选模拟订阅状态"
       ],
-      "keywords": "plan-switch plan switch 卡片 套餐切换 darkroom pass 暗房通行证 在月付和年付间滑动，价格与模拟订阅状态同步更新。 a sample subscription card with a sliding billing switch. 滑动切换结算周期，点选模拟订阅状态 slide between billing periods. tap below to try the plan. motion lab 动效实验室",
+      "keywords": "darkroom-pass darkroom pass 卡片 套餐切换 darkroom pass 暗房通行证 在月付和年付间滑动，价格与模拟订阅状态同步更新。 a sample subscription card with a sliding billing switch. 滑动切换结算周期，点选模拟订阅状态 slide between billing periods. tap below to try the plan. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Darkroom%20Pass",
-      "bytes": 30801,
-      "sha256": "43b05203536f51cabc086a84d2526110baae26d5fdea02ead97029f63bc95763",
-      "source": "/registry/components/plan-switch.html"
+      "bytes": 30797,
+      "sha256": "ce502c4f8b98af80afc6cd6edf960b9a2a3ecfaf02d75c463254457e67a6eaa6",
+      "source": "/registry/components/darkroom-pass.html"
     },
     {
-      "id": "morph-tooltip",
-      "zh": "跟随提示",
+      "id": "tool-peek",
+      "zh": "剪辑浮签",
       "en": "Tool Peek",
       "collection": "08",
       "set": "14",
@@ -6586,14 +6586,14 @@
         "Hover or drag along the toolbar. Tap to select.",
         "滑过工具栏或按住拖动，点击选择工具"
       ],
-      "keywords": "morph-tooltip morph tooltip 导航  tool peek 跟随提示 提示框跟随选中的工具移动，并根据文字调整宽度。 a floating label stretches to fit each tool as you move. 滑过工具栏或按住拖动，点击选择工具 hover or drag along the toolbar. tap to select. motion lab 动效实验室",
+      "keywords": "tool-peek tool peek 导航  tool peek 剪辑浮签 提示框跟随选中的工具移动，并根据文字调整宽度。 a floating label stretches to fit each tool as you move. 滑过工具栏或按住拖动，点击选择工具 hover or drag along the toolbar. tap to select. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Tool%20Peek",
-      "bytes": 31161,
-      "sha256": "706a2e5ea7ebcae00eff8630cb52f5790cf9534c74740b6846cab76b43333655",
-      "source": "/registry/components/morph-tooltip.html"
+      "bytes": 31142,
+      "sha256": "7fee8d222a8239fd297051c4b06dee3565fdd23f7361e194b7c0e3b7eabffaf3",
+      "source": "/registry/components/tool-peek.html"
     },
     {
-      "id": "spring-dropdown",
+      "id": "shot-status",
       "zh": "镜头进度",
       "en": "Shot Status",
       "collection": "08",
@@ -6610,14 +6610,14 @@
         "Choose a status by tapping, or use the arrow keys and Enter.",
         "展开选择进度，也可用方向键和回车"
       ],
-      "keywords": "spring-dropdown spring dropdown 输入 弹簧菜单 shot status 镜头进度 带回弹的下拉菜单，用来切换镜头的拍摄进度。 a spring-loaded menu for updating shot status. 展开选择进度，也可用方向键和回车 choose a status by tapping, or use the arrow keys and enter. motion lab 动效实验室",
+      "keywords": "shot-status shot status 输入 弹簧菜单 shot status 镜头进度 带回弹的下拉菜单，用来切换镜头的拍摄进度。 a spring-loaded menu for updating shot status. 展开选择进度，也可用方向键和回车 choose a status by tapping, or use the arrow keys and enter. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Shot%20Status",
-      "bytes": 31382,
-      "sha256": "4764b0a67bb2e1f156d7e71f323e717e3b520a0abd053152d69fe3927689ef46",
-      "source": "/registry/components/spring-dropdown.html"
+      "bytes": 31372,
+      "sha256": "4847cbde98fde5ec75fa4da27de8918a2bbb985426ced0941a5de7b6bc60e6b5",
+      "source": "/registry/components/shot-status.html"
     },
     {
-      "id": "morph-island",
+      "id": "live-monitor",
       "zh": "片场监视器",
       "en": "Live Monitor",
       "collection": "08",
@@ -6634,14 +6634,14 @@
         "Choose an activity and try the controls inside the monitor.",
         "切换状态，点岛内控件暂停或接挂电话"
       ],
-      "keywords": "morph-island morph island 导航 状态岛 live monitor 片场监视器 同一块状态栏在计时、来电等片场状态间切换。 a compact monitor expands to show changing live activities. 切换状态，点岛内控件暂停或接挂电话 choose an activity and try the controls inside the monitor. motion lab 动效实验室",
+      "keywords": "live-monitor live monitor 导航 状态岛 live monitor 片场监视器 同一块状态栏在计时、来电等片场状态间切换。 a compact monitor expands to show changing live activities. 切换状态，点岛内控件暂停或接挂电话 choose an activity and try the controls inside the monitor. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Live%20Monitor",
-      "bytes": 48576,
-      "sha256": "9868eff3c346d7d519cc91f6823fe3f0d4ead395ed9a725196c5afca24ec4ec7",
-      "source": "/registry/components/morph-island.html"
+      "bytes": 48570,
+      "sha256": "f488f65762b309a1e71b0549d6592014aa01dc4363333f51633b83c7e87835b5",
+      "source": "/registry/components/live-monitor.html"
     },
     {
-      "id": "goo-thinking",
+      "id": "cue-dots",
       "zh": "灵感气泡",
       "en": "Cue Dots",
       "collection": "08",
@@ -6658,15 +6658,15 @@
         "Tap the dots to reveal a reply and tap again to continue.",
         "点击气泡让圆点化成回复，再点继续"
       ],
-      "keywords": "goo-thinking goo thinking ai 黏性思考 cue dots 灵感气泡 等待中的圆点融合成气泡，灵感短句逐字浮现。 three animated dots merge into a typed reply. 点击气泡让圆点化成回复，再点继续 tap the dots to reveal a reply and tap again to continue. motion lab 动效实验室",
+      "keywords": "cue-dots cue dots ai 黏性思考 cue dots 灵感气泡 等待中的圆点融合成气泡，灵感短句逐字浮现。 three animated dots merge into a typed reply. 点击气泡让圆点化成回复，再点继续 tap the dots to reveal a reply and tap again to continue. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Cue%20Dots",
-      "bytes": 30427,
-      "sha256": "3d80555a0fa939a48ad26e3ed1b4bb10f5f45fa995e62094b2717934f5bb38a2",
-      "source": "/registry/components/goo-thinking.html"
+      "bytes": 30417,
+      "sha256": "68a8056a90bb7016013137b7698f7ebe7930cb361bb59866a6b2c51b8dab34b8",
+      "source": "/registry/components/cue-dots.html"
     },
     {
-      "id": "command-palette",
-      "zh": "快捷指令",
+      "id": "quick-cut",
+      "zh": "片场快搜",
       "en": "Quick Cut",
       "collection": "08",
       "set": "14",
@@ -6682,11 +6682,11 @@
         "Open search, type a keyword and press Enter to select.",
         "打开搜索，输入动效名称，按回车选择"
       ],
-      "keywords": "command-palette command palette 导航  quick cut 快捷指令 输入关键词定位「手感」中的其他动效，支持键盘选择。 a searchable command menu for the tactile collection. 打开搜索，输入动效名称，按回车选择 open search, type a keyword and press enter to select. motion lab 动效实验室",
+      "keywords": "quick-cut quick cut 导航  quick cut 片场快搜 输入关键词定位「手感」中的其他动效，支持键盘选择。 a searchable command menu for the tactile collection. 打开搜索，输入动效名称，按回车选择 open search, type a keyword and press enter to select. motion lab 动效实验室",
       "preview": "/components/?set=14&q=Quick%20Cut",
-      "bytes": 45174,
-      "sha256": "481fc650503d511c9c5706472fae574cba018dcb210039cde656c18da7d2fc01",
-      "source": "/registry/components/command-palette.html"
+      "bytes": 44991,
+      "sha256": "cc3ac7ac4b15043e6cb88d7d4282febf06e2db8286714acdefa62e476d419171",
+      "source": "/registry/components/quick-cut.html"
     },
     {
       "id": "professor-codex",
