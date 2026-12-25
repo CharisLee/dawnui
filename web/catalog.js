@@ -11,14 +11,14 @@ window.DawnInterfaces = [
     "coverEn": "shots/workspace-en.jpg"
   },
   {
-    "key": "home",
+    "key": "analytics",
     "kind": "apps",
-    "zh": "智能家居",
-    "en": "Smart Home",
-    "color": "#d6c8b8",
-    "src": "apps/home.html",
-    "cover": "shots/home.jpg",
-    "coverEn": "shots/home-en.jpg"
+    "zh": "团队分析",
+    "en": "Team Analytics",
+    "color": "#f6f6f8",
+    "src": "apps/analytics.html",
+    "cover": "shots/analytics.jpg",
+    "coverEn": "shots/analytics-en.jpg"
   },
   {
     "key": "creator",
@@ -90,16 +90,6 @@ window.DawnInterfaces = [
     "src": "apps/agents.html",
     "cover": "shots/agents.jpg",
     "coverEn": "shots/agents-en.jpg"
-  },
-  {
-    "key": "analytics",
-    "kind": "apps",
-    "zh": "团队分析",
-    "en": "Team Analytics",
-    "color": "#f6f6f8",
-    "src": "apps/analytics.html",
-    "cover": "shots/analytics.jpg",
-    "coverEn": "shots/analytics-en.jpg"
   },
   {
     "key": "thirty-three",

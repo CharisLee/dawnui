@@ -290,3 +290,9 @@ tr-pass{display:block;position:absolute;left:50%;top:0;width:470px;height:266px;
 .contact:is(:hover,:focus-visible) img:last-child{transform:translateY(-5%) rotate(0)}
 #viewer.darkroom{background:#121314;color:#efe8de;--muted:#b5afa3;--line:#ffffff16;--orange:#ffbb74}
 @media(max-width:740px){#piece-darkroom{width:92%;margin-top:16%}.contact{margin-bottom:9%}}
+
+#piece-home{width:min(76%,580px);margin:9% auto 0}
+.home-print{padding:2.4%;background:#fffdf7;transform:rotate(-2deg);box-shadow:0 2px 5px #24190a24,0 18px 28px -15px #24190a38;transition:transform .25s}
+.home-print img{display:block;width:100%;height:auto}
+.home-print:is(:hover,:focus-visible){transform:rotate(0)}
+@media(max-width:740px){#piece-home{width:90%;margin-top:16%}}

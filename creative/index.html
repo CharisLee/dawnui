@@ -224,8 +224,8 @@ function resize() {
   frame.style.transform = 'scale(' + scale + ')'
 }
 function route() {
-  if (location.hash === '#camera') {
-    location.replace($('#process-link').href + '#camera')
+  if (['#camera', '#home'].includes(location.hash)) {
+    location.replace($('#process-link').href + location.hash)
     return
   }
   const last = current

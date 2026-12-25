@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8"><title>DawnUI</title>
 <script>
 const old = new URL(location.href), key = old.hash.slice(1)
-const sections = new Map(Object.entries({"workspace": "apps", "home": "apps", "creator": "apps", "health": "apps", "subscriptions": "apps", "finance": "apps", "delivery": "apps", "air": "apps", "agents": "apps", "analytics": "apps", "thirty-three": "creative", "vanta": "creative"}))
+const sections = new Map(Object.entries({"workspace": "apps", "analytics": "apps", "creator": "apps", "health": "apps", "subscriptions": "apps", "finance": "apps", "delivery": "apps", "air": "apps", "agents": "apps", "thirty-three": "creative", "vanta": "creative"}))
 const section = sections.get(key) || (old.searchParams.get('filter') === 'creative' ? 'creative' : 'apps')
-const dest = new URL(key === 'camera' ? '../process/#camera' : '../'+section+'/',old)
+const dest = new URL(['home','camera'].includes(key) ? '../process/#'+key : '../'+section+'/',old)
 old.searchParams.delete('filter')
 dest.search = old.search
 if (sections.has(key)) dest.hash = key

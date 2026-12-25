@@ -4,8 +4,8 @@
 </h1>
 
 <p align="center">
-  <b>387 个组件 · 10 个应用界面 · 2 个创意网站</b><br>
-  387 components · 10 app interfaces · 2 creative websites
+  <b>387 个组件 · 9 个应用界面 · 2 个创意网站</b><br>
+  387 components · 9 app interfaces · 2 creative websites
 </p>
 
 <p align="center">
@@ -83,10 +83,10 @@ https://mcp.csuyincs.dpdns.org/mcp
 
 ### [应用 · Applications](https://dawnui.csuyincs.dpdns.org/apps/)
 
-在[折线速递](https://dawnui.csuyincs.dpdns.org/apps/#delivery)追踪包裹，在[航空旅行](https://dawnui.csuyincs.dpdns.org/apps/#air)挑选座位，或在[智能体运维](https://dawnui.csuyincs.dpdns.org/apps/#agents)的三维城市中查看任务、模拟审批。在[团队分析](https://dawnui.csuyincs.dpdns.org/apps/#analytics)中旋转任务图、聚焦单日或切换到平面热力图。十个应用均支持中英切换。运单、航班、智能体和团队统计使用演示数据。
+在[折线速递](https://dawnui.csuyincs.dpdns.org/apps/#delivery)追踪包裹，在[航空旅行](https://dawnui.csuyincs.dpdns.org/apps/#air)挑选座位，或在[智能体运维](https://dawnui.csuyincs.dpdns.org/apps/#agents)的三维城市中查看任务、模拟审批。在[团队分析](https://dawnui.csuyincs.dpdns.org/apps/#analytics)中旋转任务图、聚焦单日或切换到平面热力图。九个应用均支持中英切换。运单、航班、智能体和团队统计使用演示数据。
 
 <p align="center">
-  <a href="https://dawnui.csuyincs.dpdns.org/apps/"><img src="docs/readme/apps.png" width="880" alt="十个可交互应用界面，包含折线速递、航空旅行和智能体运维 · Ten interactive app interfaces"></a>
+  <a href="https://dawnui.csuyincs.dpdns.org/apps/"><img src="docs/readme/apps.png" width="880" alt="九个可交互应用界面，包含折线速递、航空旅行和智能体运维 · Nine interactive app interfaces"></a>
 </p>
 
 <p align="center">
@@ -148,7 +148,7 @@ python3 -m http.server 5178
 | `registry/` | 双语索引与独立 HTML · Bilingual index and standalone HTML files |
 | `components/` | 组件搜索、筛选与单文件导出 · Search, filter and export components |
 | `apps/` · `creative/` | 应用和创意网站入口 · App and creative galleries |
-| `process/` | 页脚的「过程灵感」收录摄影实验室、动效试作与三套图鉴 · In Progress includes Camera Lab (WebGL 2), motion studies and three collections |
+| `process/` | 页脚的「过程灵感」收录[智能家居](https://dawnui.csuyincs.dpdns.org/process/#home)、摄影实验室、动效试作与三套图鉴 · In Progress includes Smart Home, Camera Lab (WebGL 2), motion studies and three collections |
 | `web/` | 交互页面、预览图与资源 · Interactive pages, thumbnails and assets |
 | `works/` · `author/` | 视频、文章与作者介绍 · Videos, articles and author profile |
 | `lib/` · `site/` | 组件源码、共用样式、目录与作品数据 · Component source, styles and catalogues |
@@ -162,7 +162,7 @@ DawnUI 采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)。个人学习�
 Try dragging the record on the home page, then open THIRTY-THREE to see how the same gesture works at the scale of a full website.
 
 - **[Components](https://dawnui.csuyincs.dpdns.org/components/)** — 387 interactions in eleven sets, including 36 [Dimensions](https://dawnui.csuyincs.dpdns.org/components/?set=10) cards, 36 [Tactile](https://dawnui.csuyincs.dpdns.org/components/?set=14) controls, 36 [AI](https://dawnui.csuyincs.dpdns.org/components/?set=15) components, 36 [Rapport](https://dawnui.csuyincs.dpdns.org/components/?set=16) controls and 36 [Intuition](https://dawnui.csuyincs.dpdns.org/components/?set=17) tools. Filter by type or search with Ask MOSS. Try 313 hands-on components and watch 74 animated demos. Open a component and choose **Copy full file** to save it as a standalone HTML page. Dimensions, Rapport and Intuition exports include the React runtime. The [3D models](https://dawnui.csuyincs.dpdns.org/components/?type=models) in Blocks support GLB downloads and offline interaction.
-- **[Applications](https://dawnui.csuyincs.dpdns.org/apps/)** — Track a parcel in [Fold Express](https://dawnui.csuyincs.dpdns.org/apps/#delivery), choose a seat in [Dawn Air](https://dawnui.csuyincs.dpdns.org/apps/#air), or review a request in the 3D city of [Agent Operations](https://dawnui.csuyincs.dpdns.org/apps/#agents). Explore daily deliveries in [Team Analytics](https://dawnui.csuyincs.dpdns.org/apps/#analytics). All ten demos support English and Chinese. Shipments, flights, agents and team metrics use simulated data.
+- **[Applications](https://dawnui.csuyincs.dpdns.org/apps/)** — Track a parcel in [Fold Express](https://dawnui.csuyincs.dpdns.org/apps/#delivery), choose a seat in [Dawn Air](https://dawnui.csuyincs.dpdns.org/apps/#air), or review a request in the 3D city of [Agent Operations](https://dawnui.csuyincs.dpdns.org/apps/#agents). Explore daily deliveries in [Team Analytics](https://dawnui.csuyincs.dpdns.org/apps/#analytics). All nine demos support English and Chinese. Shipments, flights, agents and team metrics use simulated data.
 - **[Creative](https://dawnui.csuyincs.dpdns.org/creative/)** — Spin the vinyl and browse album art at THIRTY-THREE. Inspect the fabric and take apart a 3D sling bag at VANTA.
 
 - **[In Progress](https://dawnui.csuyincs.dpdns.org/process/)** — Layer negatives in the [Darkroom](https://dawnui.csuyincs.dpdns.org/process/#darkroom) or explore the interactive paper umbrella in [Bento](https://dawnui.csuyincs.dpdns.org/process/#bento). The footer links to these experiments, which are counted separately from the main library.

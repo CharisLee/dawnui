@@ -1307,6 +1307,7 @@ const items=[
  ['apartment','一室灯火','Little lights','切换时段，轻点房间开关灯','Choose a time and tap a room to light it'],
  ['boarding','下一程','Next flight','向下撕票根，收集目的地印章','Tear off the stub to collect stamps'],
  ['darkroom','暗房','Darkroom','移动底片，叠印旅途中的光影','Layer light from three travel negatives'],
+ ['home','智能家居','Smart Home','调节客厅温度，查看一周用电量','Set the temperature and compare daily energy use'],
  ['bento','Bento 组件集','Bento','15 套交互组件','15 interactive sets'],
  ['atlas','交互图鉴','DawnUI Atlas','15 个主题，61 个组件','15 themes, 61 components'],
  ['widgets','组件看板','Widget Dashboard','13 个主题，135 个组件','13 themes, 135 widgets']
@@ -1322,6 +1323,7 @@ const notes={
  watch:['表针走的是当地时间。翻到背面，拨一下半圆形摆陀，看它慢慢停下。','It keeps local time. Turn it over, flick the rotor and watch it coast to a stop.'],
  apartment:['拉开清晨的窗帘，或试试深夜只留一盏客厅灯。每个房间都可以单独点亮。','Draw the curtains at dawn or leave just the living room lit at midnight.'],
  boarding:['沿虚线撕下票根，从里斯本出发。五段旅程，五枚不同的印章。','Tear along the perforation. Five flights, five stamps, starting in Lisbon.'],
+ home:['调低客厅的温度，再点选不同日期，对比每天的用电量。','Turn down the living room thermostat and compare energy use across the week.'],
  darkroom:['从旅行箱里挑一枚行李签，调灯、移动底片，在同一张纸上叠印三座城市。','Pick a tag, adjust the lamp and move the negative to layer three views on one cyanotype.'],
  bento:['从一张卡片出发，看开关、旋钮和滑块怎样组成 15 套界面。','Switches, dials and sliders come together in 15 interface studies.'],
  atlas:['15 个主题，61 个组件。可以打开整套场景，也可以单独查看一处交互。','Explore 61 interactions in 15 themes, one widget at a time or as a complete scene.'],
@@ -1491,6 +1493,7 @@ function localize(){
  $$('[data-label]').forEach(el=>{el.dataset.original??=el.ariaLabel;el.ariaLabel=t(el.dataset.original,el.dataset.label)})
  $('#lang').textContent=t('EN','中')
  document.title=t('过程灵感','In Progress')+' · DawnUI'
+ $('.home-print img').src=src(t('home.jpg','home-en.jpg'),'image/jpeg')
  $('.film img').src=src(t('camera.jpg','camera-en.jpg'),'image/jpeg')
  trip();runShot();localizeStudies(english)
 }
@@ -1590,7 +1593,7 @@ async function present(p){
    },true)
    if(p.id==='lamp')w.bentoStudy.open('home',{light,level:brightness})
    if(p.id==='case')w.bentoStudy.open('travel',{leg:stop})
-   if(p.id==='camera')w.DawnLocale?.set(t('zh','en'))
+   if(p.id==='camera'||p.id==='home')w.DawnLocale?.set(t('zh','en'))
    if(p.id==='shot'){
      await w.ready
      if(id===version){w.study.seek(progress);w.study.run(playing)}
