@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://dawnui.csuyincs.dpdns.org/">在线体验 · Live</a>　·　
+  <a href="#npm--cli">npm &amp; CLI</a>　·　
   <a href="#mcp">Agent 接入 · MCP</a>　·　
   <a href="skills/dawnui/SKILL.md">Skill</a>　·　
   <a href="#中文">中文</a>　·　
@@ -24,9 +25,28 @@
 
 ## npm & CLI
 
-用 Node.js 22.13+ 执行 `npm run build:npm`，在使用方项目运行 `npm install /path/to/dawnui-0.1.0.tgz`。运行 `npx dawnui search 玻璃` 搜索，`npx dawnui add cut-room` 导出可编辑的 HTML。React 按需引入示例见 [安装包说明](npm/README.md)。
+在项目目录运行以下命令，从官网安装 DawnUI Free，搜索组件并导出第一个 HTML 文件。需要 Node.js 22.13+。
 
-The local build writes a standalone package to `.npm-assets/`. The site build also creates the downloadable archive in `.site-assets/downloads/`. Both use the Free registry and its legacy IDs.
+Run these commands in your project with Node.js 22.13+ to install DawnUI Free from the official site, search the library and export a component.
+
+```sh
+npm install https://dawnui.csuyincs.dpdns.org/downloads/dawnui-0.1.0.tgz
+npx dawnui search "玻璃"
+npx dawnui add cut-room
+```
+
+直接打开 `dawnui/cut-room.html` 即可离线体验和编辑。更多命令和 React 用法见[安装包说明](npm/README.md)。
+
+Open `dawnui/cut-room.html` in your browser to try it offline. See the [package guide](npm/README.md) for more commands and React examples.
+
+<details>
+<summary>从源码打包 · Build from source</summary>
+
+在仓库根目录运行 `npm run build:npm`，安装包生成在 `.npm-assets/`。
+
+Run `npm run build:npm` from the repository root to create the archive in `.npm-assets/`.
+
+</details>
 
 ## MCP
 
@@ -83,10 +103,10 @@ https://mcp.csuyincs.dpdns.org/mcp
 
 ### [应用 · Applications](https://dawnui.csuyincs.dpdns.org/apps/)
 
-在[折线速递](https://dawnui.csuyincs.dpdns.org/apps/#delivery)追踪包裹，在[航空旅行](https://dawnui.csuyincs.dpdns.org/apps/#air)挑选座位，或在[智能体运维](https://dawnui.csuyincs.dpdns.org/apps/#agents)的三维城市中查看任务、模拟审批。在[团队分析](https://dawnui.csuyincs.dpdns.org/apps/#analytics)中旋转任务图、聚焦单日或切换到平面热力图。九个应用均支持中英切换。运单、航班、智能体和团队统计使用演示数据。
+打开[团队分析](https://dawnui.csuyincs.dpdns.org/apps/#analytics)，旋转任务图，选中一天查看交付量，再切换到热力图对比整周的变化。也可以在[折线速递](https://dawnui.csuyincs.dpdns.org/apps/#delivery)追踪包裹，在[航空旅行](https://dawnui.csuyincs.dpdns.org/apps/#air)挑选座位，或在[智能体运维](https://dawnui.csuyincs.dpdns.org/apps/#agents)中模拟审批。九个应用均支持中英文切换，使用演示数据。
 
 <p align="center">
-  <a href="https://dawnui.csuyincs.dpdns.org/apps/"><img src="docs/readme/apps.png" width="880" alt="九个可交互应用界面，包含折线速递、航空旅行和智能体运维 · Nine interactive app interfaces"></a>
+  <a href="https://dawnui.csuyincs.dpdns.org/apps/"><img src="docs/readme/apps.png" width="880" alt="九个可交互应用界面，首行依次为 AI 工作台、团队分析和创作者平台 · Nine interactive app interfaces"></a>
 </p>
 
 <p align="center">
@@ -104,7 +124,7 @@ https://mcp.csuyincs.dpdns.org/mcp
 
 ### [过程灵感 · In Progress](https://dawnui.csuyincs.dpdns.org/process/)
 
-从页脚进入独立实验区。在[暗房](https://dawnui.csuyincs.dpdns.org/process/#darkroom)里叠印底片，或打开 [Bento](https://dawnui.csuyincs.dpdns.org/process/#bento) 的天气主题，拨动雨夜油纸伞。试作和图鉴单独收录，不计入主展区的组件与应用总数。
+从页脚进入画廊，或用索引浏览 12 个交互实验和 3 套图鉴。在[暗房](https://dawnui.csuyincs.dpdns.org/process/#darkroom)里叠印底片，在[智能家居](https://dawnui.csuyincs.dpdns.org/process/#home)里调节客厅温度、对比每日用电量，或打开 [Bento](https://dawnui.csuyincs.dpdns.org/process/#bento) 的天气主题，拨动雨夜油纸伞。这些作品单独计数。
 
 <p align="center">
   <a href="https://dawnui.csuyincs.dpdns.org/process/"><img src="docs/readme/process.png" width="880" alt="过程灵感画廊中的褶影吊灯、列车与行李箱 · In Progress gallery"></a>
@@ -162,10 +182,10 @@ DawnUI 采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)。个人学习�
 Try dragging the record on the home page, then open THIRTY-THREE to see how the same gesture works at the scale of a full website.
 
 - **[Components](https://dawnui.csuyincs.dpdns.org/components/)** — 387 interactions in eleven sets, including 36 [Dimensions](https://dawnui.csuyincs.dpdns.org/components/?set=10) cards, 36 [Tactile](https://dawnui.csuyincs.dpdns.org/components/?set=14) controls, 36 [AI](https://dawnui.csuyincs.dpdns.org/components/?set=15) components, 36 [Rapport](https://dawnui.csuyincs.dpdns.org/components/?set=16) controls and 36 [Intuition](https://dawnui.csuyincs.dpdns.org/components/?set=17) tools. Filter by type or search with Ask MOSS. Try 313 hands-on components and watch 74 animated demos. Open a component and choose **Copy full file** to save it as a standalone HTML page. Dimensions, Rapport and Intuition exports include the React runtime. The [3D models](https://dawnui.csuyincs.dpdns.org/components/?type=models) in Blocks support GLB downloads and offline interaction.
-- **[Applications](https://dawnui.csuyincs.dpdns.org/apps/)** — Track a parcel in [Fold Express](https://dawnui.csuyincs.dpdns.org/apps/#delivery), choose a seat in [Dawn Air](https://dawnui.csuyincs.dpdns.org/apps/#air), or review a request in the 3D city of [Agent Operations](https://dawnui.csuyincs.dpdns.org/apps/#agents). Explore daily deliveries in [Team Analytics](https://dawnui.csuyincs.dpdns.org/apps/#analytics). All nine demos support English and Chinese. Shipments, flights, agents and team metrics use simulated data.
+- **[Applications](https://dawnui.csuyincs.dpdns.org/apps/)** — Rotate the task graph in [Team Analytics](https://dawnui.csuyincs.dpdns.org/apps/#analytics), select a day, then compare deliveries across the week in the heatmap. Track a parcel in [Fold Express](https://dawnui.csuyincs.dpdns.org/apps/#delivery), choose a seat in [Dawn Air](https://dawnui.csuyincs.dpdns.org/apps/#air) or review a request in [Agent Operations](https://dawnui.csuyincs.dpdns.org/apps/#agents). All nine demos support English and Chinese and use sample data.
 - **[Creative](https://dawnui.csuyincs.dpdns.org/creative/)** — Spin the vinyl and browse album art at THIRTY-THREE. Inspect the fabric and take apart a 3D sling bag at VANTA.
 
-- **[In Progress](https://dawnui.csuyincs.dpdns.org/process/)** — Layer negatives in the [Darkroom](https://dawnui.csuyincs.dpdns.org/process/#darkroom) or explore the interactive paper umbrella in [Bento](https://dawnui.csuyincs.dpdns.org/process/#bento). The footer links to these experiments, which are counted separately from the main library.
+- **[In Progress](https://dawnui.csuyincs.dpdns.org/process/)** — Browse 12 studies and three collections in the gallery or index. Layer negatives in the [Darkroom](https://dawnui.csuyincs.dpdns.org/process/#darkroom), adjust the thermostat and compare daily energy use in [Smart Home](https://dawnui.csuyincs.dpdns.org/process/#home), or move a paper umbrella in the rain in [Bento](https://dawnui.csuyincs.dpdns.org/process/#bento). These works are counted separately.
 
 To run the site locally, follow the [setup steps](#本地运行) above. The static site includes the bundled libraries for the creative demos.
 
