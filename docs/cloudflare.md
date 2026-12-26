@@ -32,3 +32,12 @@ npm run check:mcp
 组件变动时，先在安装 Chrome 的机器上运行 npm run registry，审查导出文件并纳入同一提交。两项服务发布后分别记录版本号。回退可在 Cloudflare 控制台选择对应服务的历史版本，或检出稳定提交后重新构建和部署。
 
 官网发布目录由 scripts/site-assets.mjs 按白名单生成，包含目录路由与 404。MCP 发布目录由 scripts/worker-assets.mjs 校验摘要后生成。两者都不应包含作品后台快照、平台凭据或开发工作区。GPT Actions 的本地样例不随官网部署。
+
+## Traffic
+
+`dawnui-traffic` 独立于官网与 MCP，在每小时整点执行一次。官网从同源 `/insights/traffic.json` 获取 KV 汇总，打开页面不会启动采集。更新 GitHub 上的前端不会覆盖这条独立路由。修改采集逻辑后需另行部署该 Worker。
+
+- 参照 `traffic-worker/wrangler.example.jsonc` 在仓库外配置自己的域名与 TRAFFIC 命名空间。保留精确路径，避免覆盖静态页。复制 collector.mjs 和 worker.mjs 到配置所在目录。自建站要在 collector.mjs 调整 HOST、START 及公开路径白名单。
+- 在 Cloudflare 设置加密的 ACCOUNT_TAG、SITE_TAG 和 ANALYTICS_TOKEN。令牌仅需要目标账号的 Account Analytics Read 权限。敏感值不写入仓库、公开构建、前端或日志。
+- 起始日为北京时间 2026-12-20。每小时更新一次 report，完整周经过一天延迟后合并到 closed-weeks。保留同一 KV 命名空间，重建前备份历史归档。查询失败时沿用最近成功结果。已排除识别出的机器人，来源和页面按白名单汇总，未列入的值归入其他。访问次数不等同于独立人数。
+- 在仓库根目录执行 `node --test traffic-worker/worker.test.mjs`。发布后核对两次整点前后的 end 和 syncedAt、最近 24 小时与累计值。若超过 75 分钟未同步，检查 Cron、访问权限及 KV 配额。

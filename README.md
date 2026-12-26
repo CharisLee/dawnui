@@ -15,6 +15,7 @@
   <a href="skills/dawnui/SKILL.md">Skill</a>　·　
   <a href="#中文">中文</a>　·　
   <a href="#english">English</a>　·　
+  <a href="https://dawnui.csuyincs.dpdns.org/insights/">访问数据 · Traffic</a>　·　
   <a href="https://dawnui.csuyincs.dpdns.org/works/">作品 · Works</a>　·　
   <a href="https://dawnui.csuyincs.dpdns.org/author/">作者 · Author</a>
 </p>
@@ -129,6 +130,12 @@ https://mcp.csuyincs.dpdns.org/mcp
 <p align="center">
   <a href="https://dawnui.csuyincs.dpdns.org/process/"><img src="docs/readme/process.png" width="880" alt="过程灵感画廊中的褶影吊灯、列车与行李箱 · In Progress gallery"></a>
 </p>
+
+### [访问数据 · Traffic](https://dawnui.csuyincs.dpdns.org/insights/)
+
+首页展示官网自 2026 年 12 月 20 日以来的访问次数、近七日趋势和累计浏览次数。点击查看分时数据、热门页面、来源、地区与设备。Cloudflare Web Analytics 每小时汇总，重复访问也会计入。
+
+Explore hourly visits, page views, referrers and popular pages on the public dashboard. Visits include returning visitors. The independent [traffic Worker](docs/cloudflare.md#traffic) serves aggregate data only.
 
 ### [作品 · Works](https://dawnui.csuyincs.dpdns.org/works/)
 

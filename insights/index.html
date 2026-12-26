@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic — DawnUI</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../site/mark.svg" type="image/svg+xml">
+<script>
+  // theme before first paint: saved choice, else light
+  (function () { var t = localStorage.getItem('dawnui-theme') || localStorage.getItem('uim-site-theme'); document.documentElement.dataset.theme = t || 'light'; })();
+</script>
+<link rel="stylesheet" href="../lib/base.css">
+<link rel="stylesheet" href="../lib/set-05.css">
+<link rel="stylesheet" href="../site/site.css?v=free387">
+<link rel="stylesheet" href="traffic.css">
+</head>
+<body data-page="insights">
+
+<header class="hp-nav">
+  <div class="hp-nav-in">
+    <a class="hp-brand" href="../" aria-label="DawnUI">
+      <svg class="hp-brand-mark" viewBox="0 0 44 22.9" width="29" height="15" aria-hidden="true">
+        <rect width="32" height="10" rx="5" fill="currentColor"/>
+        <circle class="hp-dawn" cx="39" cy="5" r="5"/>
+        <rect x="12" y="12.9" width="32" height="10" rx="5" fill="currentColor"/>
+      </svg>
+      <span data-en="DawnUI" data-zh="DawnUI">DawnUI</span>
+    </a>
+    <nav class="hp-links" aria-label="Pages">
+      <a href="../" data-page="home"><span data-en="Home" data-zh="首页">Home</span></a>
+      <a href="../components/" data-page="components"><span data-en="Components" data-zh="组件">Components</span></a>
+      <a href="../#use"><span data-en="Use it" data-zh="使用">Use it</span></a>
+      <a href="../works/" data-page="works"><span data-en="Works" data-zh="作品">Works</span></a>
+      <a href="../author/" data-page="author"><span data-en="Author" data-zh="作者">Author</span></a>
+    </nav>
+    <div class="hp-tools">
+      <div class="hp-lang" id="langSeg" aria-label="Language">
+        <button data-lang="en">EN</button>
+        <button data-lang="zh">中</button>
+      </div>
+      <button class="hp-theme" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode"></button>
+      <a class="hp-gh" data-repo href="https://github.com/" target="_blank" rel="noopener" aria-label="DawnUI on GitHub, 0 stars">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        <span class="hp-gh-txt">GitHub</span>
+        <span class="hp-gh-stars"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.84 5.76 6.36.92-4.6 4.49 1.09 6.33L12 17.31l-5.69 2.99 1.09-6.33-4.6-4.49 6.36-.92z"/></svg><b data-stars>0</b></span>
+      </a>
+    </div>
+  </div>
+</header>
+<main class="hp-rails"><div id="insights"></div></main>
+<script src="../lib/core.js"></script>
+<script src="../lib/set-05.js"></script>
+<script src="../site/nav.js"></script>
+<script>applyLang(localStorage.getItem('uim-lang') || 'zh')</script>
+<script src="traffic.js"></script>
+</body></html>
