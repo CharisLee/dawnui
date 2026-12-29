@@ -82,7 +82,7 @@ addEventListener('hashchange',()=>{
 // One continuous background across all three library sections.
 const canvas=$('#motion'),ctx=canvas.getContext('2d')
 let w,h,last=0,active=true
-function size(){const d=Math.min(devicePixelRatio||1,2);w=canvas.offsetWidth;h=canvas.offsetHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);position();paint(performance.now())}
+function size(){const d=Math.min(devicePixelRatio||1,matchMedia('(max-width:680px)').matches?1.25:2);w=canvas.offsetWidth;h=canvas.offsetHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);position();paint(performance.now())}
 function paint(ms){
  const t=reduce.matches?0:ms*.00038
  const small=w<680
@@ -93,17 +93,17 @@ function paint(ms){
   const alpha=ctx.createLinearGradient(0,0,span,0)
   alpha.addColorStop(0,'#ff6c20');alpha.addColorStop(.45,'#ff7524bd');alpha.addColorStop(1,'#ff8b4200')
   ctx.strokeStyle=alpha;ctx.globalAlpha=small ? .22 : .32;ctx.lineWidth=.85
-  for(let row=0;row<36;row++){
-   let u=row/35
+  for(let row=0,rows=small?24:36;row<rows;row++){
+   let u=row/(rows-1)
    const y=v=>h*(.44+(side?-.065:.03)+(.22+.05*Math.cos(t+side))*(u-.5)+.132*Math.sin(v*5.8+u*2.7+side*2.7+.7*Math.sin(t+side))+.08*Math.sin(2.8*v+u*1.8+t))
    ctx.beginPath()
-   for(let j=0;j<=78;j++)ctx.lineTo(span*j/78,y(j/78))
+   for(let j=0,n=small?48:78;j<=n;j++)ctx.lineTo(span*j/n,y(j/n))
    ctx.stroke()
   }
   ctx.restore()
  }
 }
-function loop(ms){if(active&&!document.hidden&&!reduce.matches&&ms-last>40){last=ms;paint(ms)}requestAnimationFrame(loop)}
+function loop(ms){if(active&&!document.hidden&&!reduce.matches&&ms-last>(w<680?66:40)){last=ms;paint(ms)}requestAnimationFrame(loop)}
 new IntersectionObserver(([e])=>active=e.isIntersecting).observe(canvas)
 new ResizeObserver(position).observe(seg)
 addEventListener('resize',size);size();show(root.dataset.mode,false);requestAnimationFrame(loop)

@@ -38,7 +38,7 @@
   const pre = document.querySelector('.hp-code pre');
   const copyBtn = document.getElementById('copyCode');
   const sample = G.entries.find(e => e.sid === '05' && e.it.en === 'Heart Burst');
-  G.fullSnippet(sample)
+  const prepareExample=()=>G.fullSnippet(sample)
     .then(text => { pre.textContent = text; copyBtn.disabled = false; })
     .catch(err => {
       console.error('homepage full file', err);
@@ -46,6 +46,8 @@
         '这里未能生成文件。请打开任意组件，使用详情里的复制按钮。');
       copyBtn.hidden = true;
     });
+  const codeIO=new IntersectionObserver(([e])=>{if(e.isIntersecting){codeIO.disconnect();prepareExample()}},{rootMargin:'240px'});
+  codeIO.observe(pre);
   copyBtn.addEventListener('click', () => {
     if (!copyBtn.disabled) G.copy(copyBtn, pre.textContent, T('Copy full file', '复制完整文件'));
   });

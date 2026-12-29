@@ -262,33 +262,21 @@ openBtn.addEventListener('touchstart',e=>{press=e.touches[0]?.clientX},{passive:
 openBtn.addEventListener('touchend',e=>{if(press!==null&&e.changedTouches[0]?.clientX-press>22){if(e.cancelable)e.preventDefault();fold(true)}press=null},{passive:false});
 const phone=matchMedia('(max-width: 900px)');
 const wideItem=document.querySelector('.hp-main .hp-wide-item');
-// Mobile: rest at the lower right. Avoid a link's center where a small rise suffices.
-let parked=0,parkJob=0;
+// Mobile: a fixed safe-area launcher; do not scan hundreds of links on every scroll.
+let parkJob=0;
 function park(){
  parkJob=0;if(!phone.matches||!pane.hidden||openBtn.hidden||Z.open)return;
- const rect=rack.getBoundingClientRect(),top=rect.top+parked,bottom=rect.bottom+parked;
- // Dock to the edge while a full-row editor or its controls are underneath.
+ const rect=rack.getBoundingClientRect();
  const wide=wideItem?.getBoundingClientRect();
- const dock=wide && wide.height>0 && wide.bottom>top-5 && wide.top<bottom+5;
+ const dock=wide && wide.height>0 && wide.bottom>rect.top-5 && wide.top<rect.bottom+5;
  rack.toggleAttribute('data-glass-edge',!!dock);
- if(dock){parked=0;rack.style.setProperty('--mg-rise','0px');return}
- const rows=Array.from(document.querySelectorAll('#top a,#top button,#top summary,.hp-win-live,.hp-item-name')).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.right>rect.left-3&&r.top<bottom+3&&r.bottom>top-120);
- let best=Infinity,rest=0;
- for(let d=0;d<=108;d+=4){
-  let score=d*.45;
-  for(const r of rows){
-   const dy=Math.min(bottom-d,r.bottom+4)-Math.max(top-d,r.top-4);
-   if(dy<=0)continue;
-   const priority=(r.left+r.right)*.5>rect.left-8;
-   score+=priority?1000+dy:dy*1.2
-  }
-  if(score<best){best=score;rest=d}
- }
- parked=rest;rack.style.setProperty('--mg-rise',rest+'px')
 }
 function queuePark(){if(phone.matches&&!parkJob)parkJob=requestAnimationFrame(park)}
-window.addEventListener('scroll',queuePark,{passive:true});
-if(wideItem)new ResizeObserver(queuePark).observe(wideItem);
+// Only the special full-width glass editor needs to change docking style.
+if(wideItem){
+ window.addEventListener('scroll',queuePark,{passive:true});
+ new ResizeObserver(queuePark).observe(wideItem);
+}
 const nav=navEl;
 function sizeMount(){
  if(!frame)return;

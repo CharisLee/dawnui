@@ -53,24 +53,43 @@ const Gallery = (() => {
     const t = now / 1000, live = new Set();
     for (const e of onScreen) live.add(e.sid);
     if (Z.open) live.add(Z.set.items[Z.i]._e.sid);
-    for (const k of ticks) if (live.has(k.set)) k.fn(t);
+    if(!document.hidden)for(const k of ticks)if(live.has(k.set)&&(!k.galleryEntry||onScreen.has(k.galleryEntry)||(Z.open&&Z.set.items[Z.i]._e===k.galleryEntry)))k.fn(t);
     requestAnimationFrame(frame);
   });
 
-  /* Components are built the first time they come near the screen. */
-  function build(e) {
-    if (e.built) return;
-    e.built = true;
-    UIM.building = e.sid;
-    try { e.it.build(e.it.stage); } catch (err) { console.error(`[${e.sid}] ${e.it.en}`, err); }
-    UIM.building = null;
+  /* Near tiles prepare the preview. Only visible tiles drive animation.
+     Far-off previews are parked outside the document; the stage itself is retained
+     so returning to a card or lending it to the viewer preserves input state. */
+  function ensureStage(e){
+    if(!e.el)e.ensureCard?.();
+    const {it}=e;
+    if(it.card&&!it.card.classList.contains('lent')&&it.stage.parentNode!==it.card)it.card.insertBefore(it.stage,it.card.querySelector('.label'));
   }
-  const io = new IntersectionObserver(list => {
-    for (const x of list) {
-      const e = x.target._e;
-      if (x.isIntersecting) { build(e); onScreen.add(e); } else onScreen.delete(e);
+  function build(e){
+    ensureStage(e);
+    if(e.built)return;
+    e.built=true;UIM.building=e.sid;
+    const start=ticks.length;
+    try{e.it.build(e.it.stage)}catch(err){console.error('['+e.sid+'] '+e.it.en,err)}
+    finally{
+      // Mechanisms and precise controls use one shared clock per set.
+      if(!['06','07','15'].includes(e.sid))for(let n=start;n<ticks.length;n++)ticks[n].galleryEntry=e;
+      UIM.building=null;
     }
-  }, { rootMargin: '200px 0px' });
+  }
+  const visibleIO=new IntersectionObserver(list=>{
+    for(const x of list){const e=x.target._e;if(x.isIntersecting)onScreen.add(e);else onScreen.delete(e)}
+  });
+  const io=new IntersectionObserver(list=>{
+    for(const x of list)if(x.isIntersecting)build(x.target._e);
+  },{rootMargin:'200px 0px'});
+  const farIO=new IntersectionObserver(list=>{
+    for(const x of list){
+      if(x.isIntersecting)continue;
+      const {it}=x.target._e;
+      if(!it.wide&&!it.card.classList.contains('lent')&&it.stage.parentNode===it.card&&!it.stage.contains(document.activeElement))it.stage.remove();
+    }
+  },{rootMargin:'800px 0px'});
 
   /* Tiles draw the 160 × 136 component stage scaled to the tile's width. */
   const ro = new ResizeObserver(list => {
@@ -134,7 +153,7 @@ const Gallery = (() => {
     Object.assign(it, { card: tile, stage });
     tile._e = e;
     e.el = item;
-    io.observe(tile);
+    io.observe(tile);visibleIO.observe(tile);farIO.observe(tile);
     return item;
   }
 

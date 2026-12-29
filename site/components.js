@@ -21,18 +21,41 @@
   };
   q.value = state.q;
 
-  // ---------- the grid: every component, built lazily as it nears the screen ----------
-  let shown = [];
-  const onOpen = e => G.open(shown, e);
-  // Full-row components get a single position in both the DOM and the viewer.
-  const ordered = [...G.entries].sort((a,b) => Number(!!b.it.wide) - Number(!!a.it.wide));
-  ordered.forEach(e => {
-    grid.append(G.makeItem(e, { onOpen }));
-    e.text = [e.it.en, e.it.en.replace(/ /g, ''), e.it.zh, e.it.searchAliases || '', e.it.dEn, e.it.dZh, e.set.name.en, e.set.name.zh, e.sourceName.en, e.sourceName.zh, G.typeOf[e.type].en, G.typeOf[e.type].zh]
-      .join(' ').toLowerCase();
-  });
+  // Search the complete catalogue; mount only the first batch and append as needed.
+  // Nodes already made are kept by their entry, preserving component state across filters.
+  const BATCH=24;
+  let shown=[],cursor=0,queued=false;
+  const onOpen=e=>G.open(shown,e);
+  const ordered=[...G.entries].sort((a,b)=>Number(!!b.it.wide)-Number(!!a.it.wide));
+  for(const e of ordered){
+    e.ensureCard=()=>e.el||G.makeItem(e,{onOpen});
+    e.text=[e.it.en,e.it.en.replace(/ /g,''),e.it.zh,e.it.searchAliases||'',e.it.dEn,e.it.dZh,e.set.name.en,e.set.name.zh,e.sourceName.en,e.sourceName.zh,G.typeOf[e.type].en,G.typeOf[e.type].zh].join(' ').toLowerCase();
+  }
+  const featuredEntry=ordered.find(e=>e.it.wide);
+  const featured=featuredEntry?.ensureCard();
+  const sentinel=document.createElement('div');
+  sentinel.className='hp-more-sentinel';sentinel.setAttribute('aria-hidden','true');
+  grid.after(sentinel);
+  function appendMore(){
+    if(cursor>=shown.length){sentinel.hidden=true;return}
+    const next=document.createDocumentFragment();
+    for(const e of shown.slice(cursor,cursor+BATCH)){
+      const el=e.ensureCard();
+      if(e===featuredEntry && el.parentNode===bar.parentNode)continue;
+      next.append(el);
+    }
+    cursor=Math.min(cursor+BATCH,shown.length);
+    grid.append(next);sentinel.hidden=cursor>=shown.length;
+  }
+  function queueMore(){
+    if(queued||sentinel.hidden||cursor>=shown.length)return;
+    queued=true;requestAnimationFrame(()=>{
+      queued=false;
+      if(!sentinel.hidden&&sentinel.getBoundingClientRect().top<innerHeight+460){appendMore();queueMore()}
+    });
+  }
+  new IntersectionObserver(([e])=>{if(e.isIntersecting)queueMore()},{rootMargin:'460px 0px'}).observe(sentinel);
   G.fitGrid(grid);
-  const featured = ordered.find(e => e.it.wide)?.el;
 
   // ---------- the filter list ----------
   const n = test => G.entries.filter(test).length;
@@ -85,7 +108,9 @@
       && (!state.mode || MODES[state.mode].test(e))
       && (axis ? e.it.axis === axis : words.every(w => e.text.includes(w)));
     shown = ordered.filter(ok);
-    G.entries.forEach(e => (e.el.hidden = !ok(e)));
+    // Remove prior results from the live DOM without destroying their saved component state.
+    featured?.remove();
+    grid.replaceChildren();cursor=0;sentinel.hidden=!shown.length;
 
     document.querySelectorAll('.hp-fbtn').forEach(b => {
       const on = 'all' in b.dataset ? !state.type && !state.set && !state.mode
@@ -103,10 +128,8 @@
     document.getElementById('chips').innerHTML = chips.map(([key, html]) => `<button class="hp-chip" data-k="${key}">${html}${x}</button>`).join('');
     document.getElementById('clear').hidden = !chips.length;
     // Keep the filter controls above search results and reuse the same live preview.
-    if (featured) {
-      if (!chips.length && featured.parentNode === grid) bar.before(featured);
-      if (chips.length && featured.parentNode !== grid) grid.prepend(featured);
-    }
+    if(featured && shown.includes(featuredEntry) && !chips.length)bar.before(featured);
+    appendMore();
     document.getElementById('empty').hidden = k > 0;
 
     const p = new URLSearchParams();
