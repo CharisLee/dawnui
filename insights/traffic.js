@@ -3,6 +3,7 @@
   const src = new URL('traffic.json',document.currentScript.src);
   const fmt = n => n==null?'—':n.toLocaleString('en-US');
   const totalFmt=(report,n)=>n!=null&&report?.quality?.total.status==='estimated'?'≈ '+fmt(n):fmt(n);
+  const groupFmt=(report,key,n)=>n!=null&&['estimated','partial'].includes(report.quality?.dimensions[key]?.status)?'≈ '+fmt(n):fmt(n);
   const methodLabel=report=>report?.quality?.total.method==='qualified-window-sum'?T('分段核验汇总','Qualified window sum'):/^direct/.test(report?.quality?.total.method||'')?T('无分组总量','Direct total'):T('交叉核验分组汇总','Cross-checked grouping');
   const local = t => new Date(Date.parse(t)+28800000).toISOString();
   const day = t => local(t).slice(5,10).replace('-','/');
@@ -21,7 +22,7 @@
     const state=T('全部流量 · ','All traffic · ')+(active.unavailable?T('当前时段待核验','Period awaiting verification'):loading?T('正在更新','Refreshing'):stale?T('同步延迟，显示缓存','Delayed · cached'):active.quality?active.quality.consistent?T('RUM 观测 · 已核对','RUM observed · reconciled'):active.quality.total.status==='estimated'?T('RUM 抽样估算','RUM sampled estimate'):T('RUM 总数观测 · 分组独立','RUM observed · independent groups'):T('已对齐快照','Reconciled snapshot'));
     el.classList.toggle('delayed',!!stale);
     el.title=T('统计截止 ','Through ')+stamp+' UTC+8'+(synced?' · '+T('上次成功同步 ','Last sync ')+synced+' UTC+8':'');
-    el.textContent=strip?state+' · '+stamp.slice(5):'Cloudflare · '+T('每小时更新 · 截至 ','Hourly · Through ')+stamp+' UTC+8 · '+state+(synced?' '+synced.slice(11):'');
+    el.textContent=strip?state+' · '+stamp.slice(5):'Cloudflare · '+T('截至 ','Through ')+stamp+' UTC+8 · '+state;
   }
   const expanded=new Set();
   function series(report,week=false) {
@@ -54,7 +55,7 @@
     };
     graph.onpointerleave=()=>{label.textContent=first+' – '+last;graph.querySelector('.hot')?.classList.remove('hot')};
   }
-  function chart(rows){
+  function chart(rows,report){
     const plot=root.querySelector('.du-plot'),tip=root.querySelector('.du-tip');
     const peak=Math.max(1,...rows.map(r=>r[metric]??0)),max=Math.ceil(peak/(metric===1?10:100))*(metric===1?10:100);
     const bars=rows.map((r,i)=>`<i class="${r[metric]==null?'du-gap':''}" style="--h:${r[metric]==null?0:r[metric]/max*100}%;--i:${i}"></i>`).join('');
@@ -72,7 +73,7 @@
       const hour=day(time)+' '+stamp.slice(11,14)+lo+'–'+hi;
       zone.querySelector('.hot')?.classList.remove('hot');
       zone.children[active].classList.add('hot');
-      tip.innerHTML=`<span>${hour}</span> <b>${fmt(v)}</b> ${T('访问','visits')} <b>${fmt(p)}</b> ${T('浏览','views')}`;
+      tip.innerHTML=`<span>${hour}</span> <b>${groupFmt(report,'datetimeHour',v)}</b> ${T('访问','visits')} <b>${groupFmt(report,'datetimeHour',p)}</b> ${T('浏览','views')}`;
       plot.setAttribute('aria-valuenow',active);plot.setAttribute('aria-valuetext',tip.textContent);
     }
     plot.setAttribute('aria-valuemax',rows.length-1);
@@ -87,19 +88,19 @@
     const option=(key,text,active)=>`<button data-select="${key}" aria-pressed="${active}">${text}</button>`;
     root.innerHTML=`
       <div class="du-top"><a href="../#traffic">${arrow} DawnUI</a><small class="du-sync"></small></div>
-      <div class="du-row"><h1>${T('全部流量（含自动化访问）','All traffic (includes automated activity)')}</h1><div class="du-switch">${option('all',T('累计','All time'),!short)}${option('day',T('近 24 小时','Last 24h'),short)}</div></div>
+      <div class="du-row du-heading"><div class="du-title"><h1>${T('全部流量','All traffic')}</h1><small>${T('含自动化访问 · Cloudflare Web Analytics','Includes automated activity · Cloudflare Web Analytics')}</small></div><div class="du-switch">${option('all',T('累计','All time'),!short)}${option('day',T('近 24 小时','Last 24h'),short)}</div></div>
       <div class="du-metrics">
       ${option('visits',label+'<b>'+totalFmt(report,visits)+'</b>',metric===1)}
       ${option('views',pv+'<b>'+totalFmt(report,views)+'</b>',metric===2)}
-      <div>${T('每次访问浏览页数','Views per visit')}<b>${visits?(views/visits).toFixed(2):'—'}</b></div>
+      <div>${T('每次访问浏览页数','Views per visit')}<b>${visits?(report.quality?.total.status==='estimated'?'≈ ':'')+(views/visits).toFixed(2):'—'}</b></div>
       <div>${T('国家和地区','Countries & regions')}<b>${report.quality?.dimensions.countryName.status==='unavailable'?'—':report.countryName.filter(r=>r[2]>0).length}</b></div></div>
       <div class="du-row du-plothead"><strong>${metric===1?label:pv} <small>/ ${T('小时','hour')}</small></strong><div class="du-tip"></div></div>
       <div class="du-plot" role="slider" tabindex="0" aria-label="${T('逐小时访问数据','Hourly traffic')}" aria-valuemin="0"></div>
-      <p class="du-note">${T('按完整小时统计；未返回的时段为未知（—），不是零。','Full-hour intervals; missing observations are unknown (—), not zero.')}${report.unavailable?T(' 当前时段待核验；未知不是零。',' This period is unverified; unknown does not mean zero.'):report.quality?' '+methodLabel(report)+T('，与其他查询形状交叉核验；各维度独立估算。','; cross-checked with other query shapes. Breakdowns are independent estimates.'):''}</p>
+      <p class="du-note">${T('按完整小时统计；未返回的时段为未知（—），不是零。','Full-hour intervals; missing observations are unknown (—), not zero.')}${report.unavailable?T(' 当前时段待核验；未知不是零。',' This period is unverified; unknown does not mean zero.'):report.quality?' '+methodLabel(report)+T('，与其他查询形状交叉核验；各维度独立查询。','; cross-checked with other query shapes. Breakdowns use separate queries.'):''}</p>
       <div class="du-lists"></div>
       <footer>${T('数据来自 Cloudflare Web Analytics，仅含 DawnUI 官网，统计全部流量，包含自动化访问；访问次数不是独立访客数。直接打开或从其他网站进入记为一次访问。浏览次数包含站内预览页面。每小时汇总一次，统计可能有延迟，并受采样和拦截脚本影响。','Cloudflare Web Analytics for DawnUI only. Hourly totals can lag behind activity. All traffic includes automated activity; visits are not unique people. Direct and external entries count as visits. Views may include embedded previews. Sampling and blocked scripts can affect totals.')}</footer>`;
     status();
-    chart(rows);
+    chart(rows,report);
     if(!short){
       const daily=new Map();
       for(const row of rows){
@@ -116,11 +117,11 @@
     for(const [key,title,m] of [['requestPath',T('热门页面','Top pages'),2],['refererHost',T('访问来源','Referrers'),1],['countryName',T('国家和地区','Countries & regions'),1],['deviceType',T('设备','Devices'),1]]){
       const list=report[key].filter(r=>r[m]>0).sort((a,b)=>b[m]-a[m]);const denominator=total(list,m),q=report.quality?.dimensions[key];
       const section=document.createElement('section');
-      section.innerHTML=`<div class="du-row"><h2>${title}</h2><small>${q?.status==='unavailable'?T('不可用','Unavailable'):q?.status==='estimated'?T('分组估算','Group estimate'):q?.status==='partial'||q?.status==='unreconciled'?T('独立分组','Independent group'):m===1?label:pv}</small></div>`;
+      section.innerHTML=`<div class="du-row"><h2>${title}</h2><small>${q?.status==='unavailable'?T('不可用','Unavailable'):q?.status==='estimated'?T('分组估算','Group estimate'):q?.status==='partial'?T('部分时段','Partial coverage'):q?.status==='unreconciled'?T('独立分组','Independent group'):m===1?label:pv}</small></div>`;
       for(const r of list.slice(0,expanded.has(key)?list.length:5)){
         const item=document.createElement('div'),share=denominator?100*r[m]/denominator:0;
         item.className='du-rank';item.style.setProperty('--share',share+'%');
-        item.innerHTML='<span></span><b>'+fmt(r[m])+'</b><small>'+ (share<.1?'&lt;0.1':share.toFixed(1))+'%</small>';
+        item.innerHTML='<span></span><b>'+groupFmt(report,key,r[m])+'</b><small>'+ (share<.1?'&lt;0.1':share.toFixed(1))+'%</small>';
         item.firstChild.textContent=key==='countryName'?regions.of(r[0]):names[r[0]]||r[0];
         section.append(item);
       }

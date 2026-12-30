@@ -97,3 +97,11 @@
 
 /* Unknown observations are gaps, not zero-valued observations. */
 .du-gap{opacity:.26!important;border-bottom:1px dashed currentColor}
+
+/* Keep the real traffic scope readable without squeezing period buttons on phones. */
+.du-heading{gap:12px;align-items:center}
+.du-title{min-width:0}
+.du-title small{display:block;margin-top:5px;line-height:1.35}
+.du-switch{flex:0 0 auto}
+#insights .du-switch button{white-space:nowrap}
+@media(max-width:840px){#insights .du-heading h1{font-size:clamp(28px,8vw,34px)}.du-heading{flex-wrap:wrap}.du-title small{font-size:11px}.du-top{gap:14px}}
