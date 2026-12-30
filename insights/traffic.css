@@ -94,3 +94,6 @@
 .du-go strong{grid-column:2;grid-row:1/3}
 .du-go small{font-size:10px}
 }
+
+/* Unknown observations are gaps, not zero-valued observations. */
+.du-gap{opacity:.26!important;border-bottom:1px dashed currentColor}

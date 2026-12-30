@@ -1,7 +1,9 @@
 (() => {
   const strip = document.getElementById('traffic'), root = strip || document.getElementById('insights');
   const src = new URL('traffic.json',document.currentScript.src);
-  const fmt = n => n.toLocaleString('en-US');
+  const fmt = n => n==null?'—':n.toLocaleString('en-US');
+  const totalFmt=(report,n)=>n!=null&&report?.quality?.total.status==='estimated'?'≈ '+fmt(n):fmt(n);
+  const methodLabel=report=>report?.quality?.total.method==='qualified-window-sum'?T('分段核验汇总','Qualified window sum'):/^direct/.test(report?.quality?.total.method||'')?T('无分组总量','Direct total'):T('交叉核验分组汇总','Cross-checked grouping');
   const local = t => new Date(Date.parse(t)+28800000).toISOString();
   const day = t => local(t).slice(5,10).replace('-','/');
   const total = (a,m) => a.reduce((s,r)=>s+r[m],0);
@@ -15,7 +17,8 @@
     const synced=data.syncedAt && local(data.syncedAt).slice(0,16).replace('T',' ');
     const stale=offline || data.syncState==='failed' || (synced && Date.now()-Date.parse(data.syncedAt)>4500000);
     const loading=data.syncState==='refreshing'&&!offline;
-    const state=loading?T('正在更新','Refreshing'):stale?T('同步延迟，显示缓存','Delayed · cached'):!synced?T('数据快照','Snapshot'):T('已同步','Synced');
+    const active=strip?(data.unavailable?data.lastDay:data):short?data.lastDay:data;
+    const state=T('全部流量 · ','All traffic · ')+(active.unavailable?T('当前时段待核验','Period awaiting verification'):loading?T('正在更新','Refreshing'):stale?T('同步延迟，显示缓存','Delayed · cached'):active.quality?active.quality.consistent?T('RUM 观测 · 已核对','RUM observed · reconciled'):active.quality.total.status==='estimated'?T('RUM 抽样估算','RUM sampled estimate'):T('RUM 总数观测 · 分组独立','RUM observed · independent groups'):T('已对齐快照','Reconciled snapshot'));
     el.classList.toggle('delayed',!!stale);
     el.title=T('统计截止 ','Through ')+stamp+' UTC+8'+(synced?' · '+T('上次成功同步 ','Last sync ')+synced+' UTC+8':'');
     el.textContent=strip?state+' · '+stamp.slice(5):'Cloudflare · '+T('每小时更新 · 截至 ','Hourly · Through ')+stamp+' UTC+8 · '+state+(synced?' '+synced.slice(11):'');
@@ -23,37 +26,38 @@
   const expanded=new Set();
   function series(report,week=false) {
     const values=new Map(report.datetimeHour.map(r=>[Date.parse(r[0]),r]));
-    const start=short ? Date.parse(data.end)-86400000 : !week ? Date.parse(data.from) : Math.max(Date.parse(data.from),Date.parse(data.end)-6*86400000-((Date.parse(data.end)+28800000)%86400000));
+    const end=Date.parse(report.end),from=Date.parse(report.start||report.from);
+    const start=week?Math.max(from,end-6*86400000-((end+28800000)%86400000)):from;
     const rows=[];
-    for(let i=Math.floor(start/3600000)*3600000;i<Date.parse(data.end);i+=3600000)
-      rows.push(values.get(i)||[new Date(i).toISOString(),0,0]);
+    for(let i=Math.floor(start/3600000)*3600000;i<end;i+=3600000)
+      rows.push(values.get(i)||[new Date(i).toISOString(),null,null]);
     return rows;
   }
   function home(){
-    const rows=series(data,true), peak=Math.max(1,...rows.map(r=>r[1]));
-    const bar=rows.map((r,i)=>'<i style="--h:'+100*r[1]/peak+'%;--i:'+i+'"></i>').join('');
-    const first=day(rows[0][0]),last=day(data.end);
+    const historical=!data.unavailable,report=historical?data:data.lastDay,rows=series(report,historical), peak=Math.max(1,...rows.map(r=>r[1]??0));
+    const bar=rows.map((r,i)=>'<i class="'+(r[1]==null?'du-gap':'')+'" style="--h:'+(r[1]==null?0:100*r[1]/peak)+'%;--i:'+i+'"></i>').join('');
+    const first=day(rows[0][0]),last=day(report.end);
     root.hidden=false;
     root.innerHTML=`
-      <div class="du-count"><span>${T('累计访问次数','Total visits')}</span><b>${fmt(total(data.datetimeHour,1))}</b></div>
-      <div class="du-wave"><div><span>${T('近七日访问趋势','Visits · last 7 days')}</span><small>${first} – ${last}</small></div>
+      <div class="du-count"><span>${(historical?T('累计访问次数','Total visits'):T('近24小时访问','24h visits'))}</span><b>${totalFmt(report,report.total[0])}</b></div>
+      <div class="du-wave"><div><span>${(historical?T('近七日访问趋势','Visits · last 7 days'):T('近24小时趋势','Visits · last 24h'))}</span><small>${first} – ${last}</small></div>
       <div class="du-pulse" aria-hidden="true">${bar}</div></div>
-      <div class="du-count"><span>${T('累计浏览次数','Total page views')}</span><b>${fmt(total(data.datetimeHour,2))}</b></div>
-      <div class="du-go"><strong>${T('访问数据','View traffic')}${arrow}</strong><small>${T('统计始于 ','Since ')}${local(data.from).slice(0,10)}</small><small class="du-sync"></small></div>`;
+      <div class="du-count"><span>${(historical?T('累计浏览次数','Total page views'):T('近24小时浏览','24h page views'))}</span><b>${totalFmt(report,report.total[1])}</b></div>
+      <div class="du-go"><strong>${T('访问数据','View traffic')}${arrow}</strong><small>${historical?T('统计始于 ','Since ')+local(data.from).slice(0,10):T('累计历史待核验','Full history awaiting verification')}</small><small class="du-sync"></small></div>`;
     status();
     const graph=root.querySelector('.du-pulse'), label=root.querySelector('.du-wave small');
     graph.onpointermove=e=>{
       const r=graph.getBoundingClientRect(),i=Math.min(rows.length-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*rows.length)));
       const [time,n]=rows[i];
-      label.textContent=day(time)+' '+local(time).slice(11,16)+' · '+n;
+      label.textContent=day(time)+' '+local(time).slice(11,16)+' · '+fmt(n)+(n==null?T(' 未返回',' unavailable'):'');
       graph.querySelector('.hot')?.classList.remove('hot');graph.children[i].classList.add('hot');
     };
     graph.onpointerleave=()=>{label.textContent=first+' – '+last;graph.querySelector('.hot')?.classList.remove('hot')};
   }
   function chart(rows){
     const plot=root.querySelector('.du-plot'),tip=root.querySelector('.du-tip');
-    const peak=Math.max(1,...rows.map(r=>r[metric])),max=Math.ceil(peak/(metric===1?10:100))*(metric===1?10:100);
-    const bars=rows.map((r,i)=>`<i style="--h:${r[metric]/max*100}%;--i:${i}"></i>`).join('');
+    const peak=Math.max(1,...rows.map(r=>r[metric]??0)),max=Math.ceil(peak/(metric===1?10:100))*(metric===1?10:100);
+    const bars=rows.map((r,i)=>`<i class="${r[metric]==null?'du-gap':''}" style="--h:${r[metric]==null?0:r[metric]/max*100}%;--i:${i}"></i>`).join('');
     const step=Math.max(1,Math.ceil(rows.length/168));
     const labels=short?[0,6,12,18,rows.length-1]:rows.map((r,i)=>i).filter(i=>i%(24*step)===0);
     plot.innerHTML=`<div class="du-axis">${[1,.75,.5,.25,0].map(v=>'<span>'+fmt(v*max)+'</span>').join('')}</div><div class="du-bars">${bars}</div>
@@ -78,30 +82,30 @@
   }
   function detail(){
     document.title=T('访问数据','Site traffic')+' — DawnUI';
-    const report=short?data.lastDay:data,rows=series(report), visits=total(report.datetimeHour,1),views=total(report.datetimeHour,2);
+    const report=short?data.lastDay:data,rows=series(report),[visits,views]=report.total;
     const label=T('访问次数','Visits'),pv=T('浏览次数','Page views');
     const option=(key,text,active)=>`<button data-select="${key}" aria-pressed="${active}">${text}</button>`;
     root.innerHTML=`
       <div class="du-top"><a href="../#traffic">${arrow} DawnUI</a><small class="du-sync"></small></div>
-      <div class="du-row"><h1>${T('访问数据','Site traffic')}</h1><div class="du-switch">${option('all',T('累计','All time'),!short)}${option('day',T('近 24 小时','Last 24h'),short)}</div></div>
+      <div class="du-row"><h1>${T('全部流量（含自动化访问）','All traffic (includes automated activity)')}</h1><div class="du-switch">${option('all',T('累计','All time'),!short)}${option('day',T('近 24 小时','Last 24h'),short)}</div></div>
       <div class="du-metrics">
-      ${option('visits',label+'<b>'+fmt(visits)+'</b>',metric===1)}
-      ${option('views',pv+'<b>'+fmt(views)+'</b>',metric===2)}
+      ${option('visits',label+'<b>'+totalFmt(report,visits)+'</b>',metric===1)}
+      ${option('views',pv+'<b>'+totalFmt(report,views)+'</b>',metric===2)}
       <div>${T('每次访问浏览页数','Views per visit')}<b>${visits?(views/visits).toFixed(2):'—'}</b></div>
-      <div>${T('国家和地区','Countries & regions')}<b>${report.countryName.filter(r=>r[1]>0).length}</b></div></div>
+      <div>${T('国家和地区','Countries & regions')}<b>${report.quality?.dimensions.countryName.status==='unavailable'?'—':report.countryName.filter(r=>r[2]>0).length}</b></div></div>
       <div class="du-row du-plothead"><strong>${metric===1?label:pv} <small>/ ${T('小时','hour')}</small></strong><div class="du-tip"></div></div>
       <div class="du-plot" role="slider" tabindex="0" aria-label="${T('逐小时访问数据','Hourly traffic')}" aria-valuemin="0"></div>
-      <p class="du-note">${short?T('首尾两列为不足一小时的数据。','First and last bars are partial hours.'):T('自 '+local(data.from).slice(0,10)+' 起统计，首日与今天为部分时段。','Tracking since '+local(data.from).slice(0,10)+'. First and current days are partial.')}</p>
+      <p class="du-note">${T('按完整小时统计；未返回的时段为未知（—），不是零。','Full-hour intervals; missing observations are unknown (—), not zero.')}${report.unavailable?T(' 当前时段待核验；未知不是零。',' This period is unverified; unknown does not mean zero.'):report.quality?' '+methodLabel(report)+T('，与其他查询形状交叉核验；各维度独立估算。','; cross-checked with other query shapes. Breakdowns are independent estimates.'):''}</p>
       <div class="du-lists"></div>
-      <footer>${T('数据来自 Cloudflare Web Analytics，仅含 DawnUI 官网，已过滤已识别的机器人。直接打开或从其他网站进入记为一次访问，同一人可多次访问。浏览次数包含站内预览页面。每小时汇总一次，统计可能有延迟，并受采样和拦截脚本影响。','Cloudflare Web Analytics for DawnUI only. Hourly totals can lag behind activity. Known bots are excluded. Direct and external entries count as visits, including repeat visits. Views may include embedded previews. Sampling and blocked scripts can affect totals.')}</footer>`;
+      <footer>${T('数据来自 Cloudflare Web Analytics，仅含 DawnUI 官网，统计全部流量，包含自动化访问；访问次数不是独立访客数。直接打开或从其他网站进入记为一次访问。浏览次数包含站内预览页面。每小时汇总一次，统计可能有延迟，并受采样和拦截脚本影响。','Cloudflare Web Analytics for DawnUI only. Hourly totals can lag behind activity. All traffic includes automated activity; visits are not unique people. Direct and external entries count as visits. Views may include embedded previews. Sampling and blocked scripts can affect totals.')}</footer>`;
     status();
     chart(rows);
     if(!short){
       const daily=new Map();
-      for(const row of report.datetimeHour){
+      for(const row of rows){
         const d=local(row[0]).slice(0,10);
         const a=daily.get(d)||[0,0];
-        daily.set(d,[a[0]+row[1],a[1]+row[2]]);
+        daily.set(d,row[1]==null||a[0]==null?[null,null]:[a[0]+row[1],a[1]+row[2]]);
       }
       root.querySelector('.du-note').insertAdjacentHTML('afterend',`<details class="du-daily"><summary>${T('每日明细','Daily breakdown')}</summary>
       <table><thead><tr><th>${T('日期','Date')}</th><th>${label}</th><th>${pv}</th></tr></thead>
@@ -110,11 +114,11 @@
     const names={'':T('直接访问 / 未知','Direct / unknown'),'127.0.0.1':T('本地预览','Local preview'),other:T('其他','Other'),desktop:T('桌面','Desktop'),mobile:T('手机','Mobile'),tablet:T('平板','Tablet'),'/':T('首页','Home'),'/components/':T('组件','Components'),'/apps/':T('应用','Apps'),'/creative/':T('创意','Creative'),'/author/':T('作者','Author'),'/works/':T('作品','Works'),'/process/':T('过程灵感','In progress')};
     const regions=new Intl.DisplayNames([document.documentElement.lang],{type:'region'});
     for(const [key,title,m] of [['requestPath',T('热门页面','Top pages'),2],['refererHost',T('访问来源','Referrers'),1],['countryName',T('国家和地区','Countries & regions'),1],['deviceType',T('设备','Devices'),1]]){
-      const list=report[key].filter(r=>r[m]>0).sort((a,b)=>b[m]-a[m]);
+      const list=report[key].filter(r=>r[m]>0).sort((a,b)=>b[m]-a[m]);const denominator=total(list,m),q=report.quality?.dimensions[key];
       const section=document.createElement('section');
-      section.innerHTML=`<div class="du-row"><h2>${title}</h2><small>${m===1?label:pv}</small></div>`;
+      section.innerHTML=`<div class="du-row"><h2>${title}</h2><small>${q?.status==='unavailable'?T('不可用','Unavailable'):q?.status==='estimated'?T('分组估算','Group estimate'):q?.status==='partial'||q?.status==='unreconciled'?T('独立分组','Independent group'):m===1?label:pv}</small></div>`;
       for(const r of list.slice(0,expanded.has(key)?list.length:5)){
-        const item=document.createElement('div'),share=100*r[m]/(m===1?visits:views);
+        const item=document.createElement('div'),share=denominator?100*r[m]/denominator:0;
         item.className='du-rank';item.style.setProperty('--share',share+'%');
         item.innerHTML='<span></span><b>'+fmt(r[m])+'</b><small>'+ (share<.1?'&lt;0.1':share.toFixed(1))+'%</small>';
         item.firstChild.textContent=key==='countryName'?regions.of(r[0]):names[r[0]]||r[0];
@@ -152,22 +156,25 @@
     try{
       const r=await fetch(src,{cache:'no-store',signal:AbortSignal.timeout(12000)});
       if(!r.ok)throw Error('Traffic unavailable');
-      const next=await r.json();
-      if(!next.datetimeHour?.length||!next.lastDay?.datetimeHour||!Number.isFinite(Date.parse(next.end)))throw Error('Missing totals');
+      const raw=await r.json();
+      const [lastDay,all]=validateTrafficReport(raw);
+      const next={...raw,...all,from:raw.from,lastDay};
+      if(data&&Date.parse(next.end)<Date.parse(data.end))throw Error('Older source');
       // Refresh after the next hourly job and KV propagation. Retry if the result is late.
       const hour=3600000, now=Date.now(), boundary=Math.floor(now/hour)*hour;
       if(Date.parse(next.end)>=boundary)wait=boundary+hour+90000-now;
       else if(now-boundary<90000)wait=boundary+90000-now;
       wait=Math.max(15000,wait);
       const first=!data,changed=first||next.end!==data.end||next.syncedAt!==data.syncedAt;
-      offline=false;
+      if(first&&next.unavailable&&!lastDay.unavailable)short=true;
+      offline=raw.syncState==='failed';
       data=next;
       if(changed)render();else status();
       if(first&&strip&&location.hash==='#traffic')requestAnimationFrame(()=>root.scrollIntoView({behavior:'instant',block:'center'}));
     }catch(err){
       offline=true;
       if(data)status();
-      else if(!strip)root.textContent=T('暂时无法加载访问数据，稍后自动重试','Traffic unavailable. Retrying shortly.');
+      else {root.hidden=false;root.textContent=T('全部流量（含自动化访问）正在核验，旧口径数据不混入。稍后自动重试。','All traffic (includes automated activity) is being verified. Previous-scope data is withheld. Retrying shortly.');}
     }finally{
       pending=false;
       timer=setTimeout(refresh,wait);
