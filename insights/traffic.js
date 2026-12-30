@@ -7,7 +7,10 @@
   const methodLabel=report=>report?.quality?.total.method==='qualified-window-sum'?T('分段核验汇总','Qualified window sum'):/^direct/.test(report?.quality?.total.method||'')?T('无分组总量','Direct total'):T('交叉核验分组汇总','Cross-checked grouping');
   const local = t => new Date(Date.parse(t)+28800000).toISOString();
   const day = t => local(t).slice(5,10).replace('-','/');
+  const retainedMap=report=>new Map((report.quality?.dimensions.datetimeHour.retainedHours||[]).map(x=>[Date.parse(x[0]),x]));
+  const retainedLabel=source=>T('前次核验截止 ','Earlier observation through ')+local(source[1]).slice(5,16).replace('T',' ')+' UTC+8';
   const total = (a,m) => a.reduce((s,r)=>s+r[m],0);
+  const revisionStamp=d=>Math.max(Date.parse(d.syncedAt)||0,Date.parse(d.revisedAt)||0);
   const T = (zh,en) => document.documentElement.lang.startsWith('zh') ? zh : en;
   const arrow = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>';
   let data, metric=1, short=false, pending=false, timer, offline=false;
@@ -36,7 +39,8 @@
   }
   function home(){
     const historical=!data.unavailable,report=historical?data:data.lastDay,rows=series(report,historical), peak=Math.max(1,...rows.map(r=>r[1]??0));
-    const bar=rows.map((r,i)=>'<i class="'+(r[1]==null?'du-gap':'')+'" style="--h:'+(r[1]==null?0:100*r[1]/peak)+'%;--i:'+i+'"></i>').join('');
+    const retained=retainedMap(report);
+    const bar=rows.map((r,i)=>'<i class="'+(r[1]==null?'du-gap':retained.has(Date.parse(r[0]))?'du-retained':'')+'" style="--h:'+(r[1]==null?0:100*r[1]/peak)+'%;--i:'+i+'"></i>').join('');
     const first=day(rows[0][0]),last=day(report.end);
     root.hidden=false;
     root.innerHTML=`
@@ -50,7 +54,7 @@
     graph.onpointermove=e=>{
       const r=graph.getBoundingClientRect(),i=Math.min(rows.length-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*rows.length)));
       const [time,n]=rows[i];
-      label.textContent=day(time)+' '+local(time).slice(11,16)+' · '+fmt(n)+(n==null?T(' 未返回',' unavailable'):'');
+      label.textContent=day(time)+' '+local(time).slice(11,16)+' · '+fmt(n)+(n==null?T(' 未返回',' unavailable'):retained.has(Date.parse(time))?' · '+retainedLabel(retained.get(Date.parse(time))):'');
       graph.querySelector('.hot')?.classList.remove('hot');graph.children[i].classList.add('hot');
     };
     graph.onpointerleave=()=>{label.textContent=first+' – '+last;graph.querySelector('.hot')?.classList.remove('hot')};
@@ -58,7 +62,8 @@
   function chart(rows,report){
     const plot=root.querySelector('.du-plot'),tip=root.querySelector('.du-tip');
     const peak=Math.max(1,...rows.map(r=>r[metric]??0)),max=Math.ceil(peak/(metric===1?10:100))*(metric===1?10:100);
-    const bars=rows.map((r,i)=>`<i class="${r[metric]==null?'du-gap':''}" style="--h:${r[metric]==null?0:r[metric]/max*100}%;--i:${i}"></i>`).join('');
+    const retained=retainedMap(report);
+    const bars=rows.map((r,i)=>`<i class="${r[metric]==null?'du-gap':retained.has(Date.parse(r[0]))?'du-retained':''}" style="--h:${r[metric]==null?0:r[metric]/max*100}%;--i:${i}"></i>`).join('');
     const step=Math.max(1,Math.ceil(rows.length/168));
     const labels=short?[0,6,12,18,rows.length-1]:rows.map((r,i)=>i).filter(i=>i%(24*step)===0);
     plot.innerHTML=`<div class="du-axis">${[1,.75,.5,.25,0].map(v=>'<span>'+fmt(v*max)+'</span>').join('')}</div><div class="du-bars">${bars}</div>
@@ -73,7 +78,7 @@
       const hour=day(time)+' '+stamp.slice(11,14)+lo+'–'+hi;
       zone.querySelector('.hot')?.classList.remove('hot');
       zone.children[active].classList.add('hot');
-      tip.innerHTML=`<span>${hour}</span> <b>${groupFmt(report,'datetimeHour',v)}</b> ${T('访问','visits')} <b>${groupFmt(report,'datetimeHour',p)}</b> ${T('浏览','views')}`;
+      tip.innerHTML=`<span>${hour}</span> <b>${groupFmt(report,'datetimeHour',v)}</b> ${T('访问','visits')} <b>${groupFmt(report,'datetimeHour',p)}</b>  ${T('浏览','views')}${retained.has(Date.parse(time))?'<small class="du-prior-label">'+retainedLabel(retained.get(Date.parse(time)))+'</small>':''}`;
       plot.setAttribute('aria-valuenow',active);plot.setAttribute('aria-valuetext',tip.textContent);
     }
     plot.setAttribute('aria-valuemax',rows.length-1);
@@ -85,6 +90,7 @@
     document.title=T('访问数据','Site traffic')+' — DawnUI';
     const report=short?data.lastDay:data,rows=series(report),[visits,views]=report.total;
     const label=T('访问次数','Visits'),pv=T('浏览次数','Page views');
+    const coverage=report.quality?.dimensions.datetimeHour.coverage, retainedNote=coverage?.retained?T('本轮 '+coverage.current+' 小时 · 前次已核验 '+coverage.retained+' 小时 · '+coverage.missing+' 小时未知。浅色柱为同一绝对小时的较早观测，晚到数据可能修订；与独立总量不强制相等。','Current '+coverage.current+' hours · '+coverage.retained+' prior verified hours · '+coverage.missing+' missing. Lighter bars retain an earlier observation for exactly that hour; late data may revise it. Totals are independent.'):'';
     const option=(key,text,active)=>`<button data-select="${key}" aria-pressed="${active}">${text}</button>`;
     root.innerHTML=`
       <div class="du-top"><a href="../#traffic">${arrow} DawnUI</a><small class="du-sync"></small></div>
@@ -93,10 +99,11 @@
       ${option('visits',label+'<b>'+totalFmt(report,visits)+'</b>',metric===1)}
       ${option('views',pv+'<b>'+totalFmt(report,views)+'</b>',metric===2)}
       <div>${T('每次访问浏览页数','Views per visit')}<b>${visits?(report.quality?.total.status==='estimated'?'≈ ':'')+(views/visits).toFixed(2):'—'}</b></div>
-      <div>${T('国家和地区','Countries & regions')}<b>${report.quality?.dimensions.countryName.status==='unavailable'?'—':report.countryName.filter(r=>r[2]>0).length}</b></div></div>
+      <div>${T('已返回国家和地区','Returned countries & regions')}<b>${report.quality?.dimensions.countryName.status==='unavailable'?'—':report.countryName.filter(r=>r[2]>0).length}</b></div></div>
       <div class="du-row du-plothead"><strong>${metric===1?label:pv} <small>/ ${T('小时','hour')}</small></strong><div class="du-tip"></div></div>
       <div class="du-plot" role="slider" tabindex="0" aria-label="${T('逐小时访问数据','Hourly traffic')}" aria-valuemin="0"></div>
       <p class="du-note">${T('按完整小时统计；未返回的时段为未知（—），不是零。','Full-hour intervals; missing observations are unknown (—), not zero.')}${report.unavailable?T(' 当前时段待核验；未知不是零。',' This period is unverified; unknown does not mean zero.'):report.quality?' '+methodLabel(report)+T('，与其他查询形状交叉核验；各维度独立查询。','; cross-checked with other query shapes. Breakdowns use separate queries.'):''}</p>
+       ${retainedNote?'<p class="du-retention-note">'+retainedNote+'</p>':''}
       <div class="du-lists"></div>
       <footer>${T('数据来自 Cloudflare Web Analytics，仅含 DawnUI 官网，统计全部流量，包含自动化访问；访问次数不是独立访客数。直接打开或从其他网站进入记为一次访问。浏览次数包含站内预览页面。每小时汇总一次，统计可能有延迟，并受采样和拦截脚本影响。','Cloudflare Web Analytics for DawnUI only. Hourly totals can lag behind activity. All traffic includes automated activity; visits are not unique people. Direct and external entries count as visits. Views may include embedded previews. Sampling and blocked scripts can affect totals.')}</footer>`;
     status();
@@ -160,13 +167,13 @@
       const raw=await r.json();
       const [lastDay,all]=validateTrafficReport(raw);
       const next={...raw,...all,from:raw.from,lastDay};
-      if(data&&Date.parse(next.end)<Date.parse(data.end))throw Error('Older source');
+      if(data&&(Date.parse(next.end)<Date.parse(data.end)||Date.parse(next.end)===Date.parse(data.end)&&revisionStamp(next)<revisionStamp(data)))throw Error('Older source');
       // Refresh after the next hourly job and KV propagation. Retry if the result is late.
       const hour=3600000, now=Date.now(), boundary=Math.floor(now/hour)*hour;
       if(Date.parse(next.end)>=boundary)wait=boundary+hour+90000-now;
       else if(now-boundary<90000)wait=boundary+90000-now;
       wait=Math.max(15000,wait);
-      const first=!data,changed=first||next.end!==data.end||next.syncedAt!==data.syncedAt;
+      const first=!data,changed=first||next.end!==data.end||next.syncedAt!==data.syncedAt||next.revisedAt!==data.revisedAt;
       if(first&&next.unavailable&&!lastDay.unavailable)short=true;
       offline=raw.syncState==='failed';
       data=next;

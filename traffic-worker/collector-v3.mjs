@@ -52,7 +52,12 @@ export async function collectV3(sendGraph,accountTag,siteTag,archive,now=Date.no
    const seen=new Set(lastDay.datetimeHour.map(r=>Date.parse(r[0]))),missing=[];
    for(let t=since;t<end;t+=HOUR)if(!seen.has(t))missing.push(t);
    // At most four actual hour queries, never synthesize a missing bucket from neighbouring hours.
-   for(const t of missing.slice(0,4))addHour(lastDay,qualifyWindow(await run([direct('direct1000',1000),group('datetimeHour'),group('deviceType')],t,t+HOUR),now),t);
+   for(const t of missing.sort((a,b)=>b-a).slice(0,4)){
+    let raw=await run([direct('direct1000',1000),group('datetimeHour'),group('deviceType')],t,t+HOUR),q=qualifyWindow(raw,now);
+    // Give the newest missing hour two additional independent query shapes if the first attempt was coarse.
+    if(q.unavailable&&t===end-HOUR&&calls<=MAX_CALLS-2){raw=mergeProbes(raw,await run([direct('direct10000',10000)],t,t+HOUR),await run([group('requestHost','host')],t,t+HOUR));q=qualifyWindow(raw,now)}
+    addHour(lastDay,q,t);
+   }
  }
  const days=[];for(let t=START;t<end;t+=DAY)days.push({from:t,to:Math.min(t+DAY,end)});
  const results=new Map();

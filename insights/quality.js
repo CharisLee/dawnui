@@ -52,6 +52,11 @@ function trafficWindow(d,from,end,version){
   if(key==='datetimeHour'){
    const c=x.coverage;
    if(!c||c.expected!==count||c.reported!==rows[key].length||c.missing!==count-rows[key].length||!Number.isSafeInteger(c.confirmedEmpty)||c.confirmedEmpty<0||c.confirmedEmpty>rows[key].filter(r=>r[1]===0&&r[2]===0).length)throw Error('Invalid coverage');
+   if(x.retainedHours!=null){
+    if(version!==3||x.status!=='partial'||!Array.isArray(x.retainedHours)||!x.retainedHours.length||c.retained!==x.retainedHours.length||c.current!==rows[key].length-c.retained||c.current<0)throw Error('Invalid retained hour coverage');
+    const known=new Set(rows[key].map(r=>Date.parse(r[0]))),seen=new Set();
+    for(const row of x.retainedHours){const t=Date.parse(row?.[0]),cutoff=Date.parse(row?.[1]),sample=row?.[2];if(!Array.isArray(row)||row.length!==3||!known.has(t)||seen.has(t)||!Number.isFinite(cutoff)||cutoff%TRAFFIC_HOUR||cutoff<t+TRAFFIC_HOUR||cutoff>=end||!Number.isFinite(sample)||sample<1||sample>15||sample>x.sampleInterval)throw Error('Invalid retained hour provenance');seen.add(t)}
+   }else if(c.retained!=null&&(c.retained!==0||c.current!==rows[key].length))throw Error('Invalid retained count');
   }
   if(x.complete!==(x.status==='observed'&&agrees&&(key!=='datetimeHour'||x.coverage.missing===0)))throw Error('Invalid completeness');
  }
@@ -64,6 +69,7 @@ function validateTrafficReport(next){
  if(next.schemaVersion!==3)throw Error('Report has not passed v3 all-traffic quality policy');
  if(!next.quality||!next.lastDay?.quality||!Number.isFinite(Date.parse(next.syncedAt)))throw Error('Missing quality metadata');
  if(!next.lastDay)throw Error('Missing 24h data');
+ if(next.revisedAt!=null&&(!Number.isFinite(Date.parse(next.revisedAt))||Date.parse(next.revisedAt)<Date.parse(next.syncedAt)))throw Error('Invalid composition revision');
  const all=trafficWindow(next,TRAFFIC_START,end,next.schemaVersion),day=trafficWindow(next.lastDay,dayStart,end,next.schemaVersion);
- return [day,all].map(d=>({...d,scope:'all-traffic',host:TRAFFIC_HOST,syncedAt:next.syncedAt,syncState:next.syncState,attemptedEnd:next.attemptedEnd}));
+ return [day,all].map(d=>({...d,scope:'all-traffic',host:TRAFFIC_HOST,syncedAt:next.syncedAt,revisedAt:next.revisedAt,syncState:next.syncState,attemptedEnd:next.attemptedEnd}));
 }

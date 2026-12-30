@@ -1,4 +1,5 @@
 import {collectV3} from './collector-v3.mjs';
+import {retainHourlyObservations} from './hourly-retention.mjs';
 const REPORT='report-all-v3', ARCHIVE='closed-days-v3-all', STATUS='traffic-status-v3-all', HISTORY='history-last-good-v3-all';
 export default {
  async scheduled(event,env){
@@ -10,7 +11,9 @@ export default {
     if(!response.ok)throw Error('Analytics HTTP '+response.status);
     return response.json();
    };
-   const {report,archive:next,calls}=await collectV3(send,env.ACCOUNT_TAG,env.SITE_TAG,archive,now);
+   const {report:collected,archive:next,calls}=await collectV3(send,env.ACCOUNT_TAG,env.SITE_TAG,archive,now);
+   const previous=await env.TRAFFIC.get(REPORT,'json');
+   const report=retainHourlyObservations(collected,previous);
    if(next.parts.length!==(archive?.parts?.length||0))await env.TRAFFIC.put(ARCHIVE,JSON.stringify(next));
    if(report.lastDay.unavailable){
      await env.TRAFFIC.put(STATUS,JSON.stringify({state:'failed',attemptedAt,reason:'latest-period-unverified',calls}));

@@ -64,3 +64,38 @@ test('severe estimate cannot be published and previously qualified report surviv
  assert.doesNotMatch(JSON.stringify(fallback),/not-for-output|private.example|private-path/);
 });
 function pair(x){return Array.isArray(x)&&x.length===2&&x.every(Number.isSafeInteger)}
+
+test('previous observations retained only for the same domain, all-traffic scope and UTC hour; total remains independent',async()=>{
+ const {retainHourlyObservations}=await import('./hourly-retention.mjs');
+ const before=(await collectV3(source('good'),'A','S',null,END)).report;
+ const after=(await collectV3(source('good'),'A','S',null,END+H)).report;
+ function sparse(r,keep){
+  const p=structuredClone(r),d=p.lastDay;
+  d.datetimeHour=d.datetimeHour.filter((row,i)=>keep.includes(i));
+  const observed=d.datetimeHour.reduce((a,r)=>[a[0]+r[1],a[1]+r[2]],[0,0]);
+  d.quality.dimensions.datetimeHour={status:d.datetimeHour.length?'partial':'unavailable',sampleInterval:d.datetimeHour.length?1:null,observed,agreesWithTotal:false,complete:false,coverage:{expected:24,reported:d.datetimeHour.length,missing:24-d.datetimeHour.length,confirmedEmpty:0}};
+  d.quality.consistent=false;return p;
+ }
+ const active=sparse(after,[1,3]),r=retainHourlyObservations(active,before);
+ assert.deepEqual(r.lastDay.total,active.lastDay.total);assert.deepEqual(r.total,active.total);assert.deepEqual(r.lastDay.quality.total,active.lastDay.quality.total);
+ const q=r.lastDay.quality.dimensions.datetimeHour;
+ assert.equal(q.coverage.reported,23);assert.equal(q.coverage.current,2);assert.equal(q.coverage.retained,21);assert.equal(q.coverage.missing,1);assert.equal(q.agreesWithTotal,false);
+ const old=new Map(before.lastDay.datetimeHour.map(x=>[Date.parse(x[0]),x])),merged=new Map(r.lastDay.datetimeHour.map(x=>[Date.parse(x[0]),x]));
+ for(const [hour,cutoff] of q.retainedHours){assert.deepEqual(merged.get(Date.parse(hour)),old.get(Date.parse(hour)));assert.equal(cutoff,before.end)}
+ assert.equal(merged.has(END),false);await check(r);
+ const next=(await collectV3(source('good'),'A','S',null,END+2*H)).report,third=retainHourlyObservations(sparse(next,[]),r),prior=third.lastDay.quality.dimensions.datetimeHour.retainedHours;
+ assert.ok(prior.some(x=>x[1]===before.end));assert.ok(prior.some(x=>x[1]===after.end));assert.equal(third.lastDay.quality.dimensions.datetimeHour.coverage.retained,22);await check(third);
+ for(const p of [{...before,scope:'without-bots'},{...before,host:'other.example'}, {...before,end:after.end}])assert.deepEqual(retainHourlyObservations(active,p),active);
+ const invalid=structuredClone(r);invalid.lastDay.quality.dimensions.datetimeHour.retainedHours[0][1]=r.end;
+ await assert.rejects(check(invalid));
+ const invalidCount=structuredClone(r);invalidCount.lastDay.quality.dimensions.datetimeHour.coverage.retained++;
+ await assert.rejects(check(invalidCount));
+});
+test('most recent missing absolute hour is queried first, bounded to four hours plus two fallback shapes',async()=>{
+ const log=[],base=source('good',log);
+ const incomplete=async payload=>{const a=await base(payload),f=payload.variables.filter.AND[0],h=(Date.parse(f.datetime_lt)-Date.parse(f.datetime_geq))/H,groups=a.data.viewer.accounts[0];if(h>1&&groups.datetimeHour)groups.datetimeHour=[];return a};
+ const v=await collectV3(incomplete,'A','S',null,END);
+ const perHour=log.filter(x=>x.h===1);
+ assert.ok(perHour.length>=1);assert.equal(perHour[0].lo,END-H);assert.ok(v.calls<=36);
+ assert.ok(v.report.lastDay.datetimeHour.some(x=>Date.parse(x[0])===END-H));
+});

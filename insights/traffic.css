@@ -105,3 +105,9 @@
 .du-switch{flex:0 0 auto}
 #insights .du-switch button{white-space:nowrap}
 @media(max-width:840px){#insights .du-heading h1{font-size:clamp(28px,8vw,34px)}.du-heading{flex-wrap:wrap}.du-title small{font-size:11px}.du-top{gap:14px}}
+
+/* Same absolute hours retained from an earlier verified source cutoff. */
+.du-bars i.du-retained,.du-pulse i.du-retained{opacity:.47}
+.du-bars i.du-retained.hot,.du-pulse i.du-retained.hot{opacity:.78}
+.du-prior-label{display:block;margin-top:6px;color:var(--fg2)!important;font-size:11px!important}
+.du-retention-note{font-size:12px;color:var(--fg2);line-height:1.65;margin:12px 0 0}
