@@ -3,8 +3,8 @@
   const G = Gallery;
 
   const FEATURED = [
-    ['14', 'Pocket Print'], ['06', 'Vinyl Scrub'], ['05', 'Day Night'], ['14', 'Swatch Fan'],
-    ['05', 'Heart Burst'], ['14', 'Cut Room'], ['07', 'Vernier Slider'], ['14', 'Outtake'],
+    ['14', 'Pocket Print'], ['06', 'Vinyl Scrub'], ['miniature', 'Pick and place'], ['14', 'Swatch Fan'],
+    ['scale', 'Daylight'], ['14', 'Cut Room'], ['05', 'Day Night'], ['14', 'Outtake'],
   ];
   const picked = FEATURED.map(([sid, en]) => G.entries.find(e => e.sid === sid && e.it.en === en)).filter(Boolean);
   const heroGrid = document.getElementById('heroGrid');
@@ -22,17 +22,11 @@
       + `<b>${T(s.name.en, s.name.zh)}</b><p>${T(en, zh)}</p><span>${T(s.items.length === 1 ? '1 component' : `${s.items.length} components`, `${s.items.length} 个组件`)}</span></a>`;
   }).join('');
 
-  // ---------- license ----------
-  /* Free for non-commercial use (PolyForm Noncommercial 1.0.0); commercial use needs the author's permission. */
-  const { licenseUrl, contact } = G.SITE;
-  const link = (href, html) => `<a class="hp-text-link" href="${href}" target="_blank" rel="noopener">${html}</a>`;
+  const { licenseUrl } = G.SITE;
   document.getElementById('licenseText').innerHTML =
-    T('Yes, for non-commercial use: personal projects, study, research, teaching and non-profit work, under the PolyForm Noncommercial License 1.0.0. When you share a copy, keep the license and its notice line.',
-      '可以用于非商业用途：个人项目、学习、研究、教学和非营利工作，遵循 PolyForm Noncommercial 1.0.0 协议。分享副本时，请保留协议及其版权声明。')
-    + T(' Anything commercial, such as client work, a product or a company website, needs the author\'s permission first: contact 清晨方白晓 for a commercial license.',
-      '任何商业用途，例如客户项目、产品或公司网站，都需要先获得作者许可：请联系清晨方白晓获取商业授权。')
-    + `<br><br>${link(licenseUrl, T('Read the license', '阅读协议'))}`
-    + (contact ? ` &nbsp; ${link(contact, T('Ask about commercial use', '咨询商业授权'))}` : '');
+    T('Yes. DawnUI Free’s original code is available under the MIT License, including commercial use. Keep the copyright and license notices. Third-party material follows its own license.',
+      '可以。DawnUI Free 的原创代码采用 MIT 协议，允许商用。请保留版权和许可声明。第三方素材遵循各自的许可。')
+    + `<br><br><a class="hp-text-link" href="${licenseUrl}">${T('Read the license', '阅读协议')}</a>`;
 
   // ---------- the code block: one real full file, the same text a component's copy button gives ----------
   const pre = document.querySelector('.hp-code pre');

@@ -5,7 +5,7 @@ Node.js 22.13+ · HTML / React / CLI
 下载后在项目中安装本地包。Install the downloaded archive in your project.
 
 ```sh
-npm install ./dawnui-0.1.0.tgz
+npm install ./dawnui-0.2.0.tgz
 npx dawnui list
 npx dawnui list --collection 08
 npx dawnui search "玻璃" --json
@@ -43,4 +43,4 @@ const documentSource = await html('cut-room')
 Use the two-digit collection number for filters. The set field is the website URL parameter.
 合集筛选使用两位展示编号，set 为网站地址参数。
 
-PolyForm Noncommercial 1.0.0 · 仅限非商业使用，商业使用需另行授权。See LICENSE.md.
+MIT · 允许商用，分发时保留版权及许可声明。See LICENSE.md.

@@ -485,7 +485,7 @@ function ask(text){
  }else if(/怎么接入|怎么引入|集成|怎么放进|怎么安装|安装依赖|install|integrate|copy into|dependencies/.test(qn)){
   k='help';e=selected;answer=L('Copy HTML gives you a complete file. Save it as demo.html and open it. Start with the isolated example before moving its style and script into your page.','点「复制 HTML」，粘贴到空白文档，保存为 demo.html 就能打开。先单独试，再把样式和脚本合进你的页面。')
  }else if(/商用|收费|授权|许可|commercial|license/.test(qn)){
-  k='help';answer=L('DawnUI’s license allows noncommercial use. For a commercial project, ask the author first. See the license section below.','本站标注的是非商业许可。个人学习可以试用；商业项目请先联系作者。页面下方「使用」里有协议和联系方式。')
+  k='help';answer=L('DawnUI Free’s original code uses the MIT License, including commercial use. Keep the copyright and license notices. Third-party material follows its own license.','DawnUI Free 的原创代码采用 MIT 协议，允许商用。请保留版权和许可声明。第三方素材遵循各自的许可。')
  }else if(selected&&prev&&prev!==selected&&/比较|区别|对比|哪个好|compare|difference/.test(qn)){
   e=selected;
   const one=prev,two=selected;

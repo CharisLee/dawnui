@@ -31,7 +31,8 @@ try {
   const examples=await page.evaluate(()=>window.DawnInterfaces);
   const demos=examples || JSON.parse((await readFile(join(root,'web/catalog.js'),'utf8')).replace(/^\s*window\.DawnInterfaces\s*=\s*/, '').trim().replace(/;$/,''));
   const license=await readFile(join(root,'LICENSE.md'),'utf8');
-  if (!license.startsWith('Required Notice:') || !entries.length) throw Error('Missing license or components');
+  const notice=license.split('\n').find(line=>line.startsWith('Copyright (c)'));
+  if (!notice || !license.startsWith('MIT License') || !entries.length) throw Error('Missing license or components');
   const ids=new Set(retiredIds.keys());
   await mkdir(join(staging,'components'));
   for (const [i,e] of entries.entries()){
@@ -41,13 +42,14 @@ try {
     ids.add(e.id);
     const html=await page.evaluate(i=>Gallery.fullSnippet(Gallery.entries[i]),i);
     if(!/^<!doctype html>/i.test(html))throw Error('Invalid HTML '+e.id);
-    const source=html.replace(/^(<!doctype html>)/i,'$1\n<!--\n'+license.replace(/^---$/m,'')+'\n-->');
+    const source=html;
+    if (!source.includes(notice)) throw Error('Missing license notice '+e.id);
     e.bytes=Buffer.byteLength(source);
     e.sha256=createHash('sha256').update(source).digest('hex');
     e.source='/registry/components/'+e.id+'.html';
     await writeFile(join(staging,'components',e.id+'.html'),source);
   }
-  const index={version:1,license:'PolyForm-Noncommercial-1.0.0',notice:license.split('\n')[0],collections,
+  const index={version:1,license:'MIT',notice,collections,
     examples:demos.map(({key,kind,zh,en,src,cover})=>({id:key,kind,zh,en,preview:'/'+kind+'/#'+key,source:'/web/'+src,cover:'/web/'+cover})),components:entries};
   await writeFile(join(staging,'index.json'),JSON.stringify(index,null,2)+'\n');
   const dest=join(root,'registry');

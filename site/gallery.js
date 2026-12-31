@@ -123,7 +123,11 @@ const Gallery = (() => {
     tile.setAttribute('role', 'button');
     tile.setAttribute('aria-label', it.en);
     const stage = $('div', 'stage');
-    if (e.sid === '16' || e.sid === '17') stage.classList.add('hp-full-demo');
+    if (e.sid === '16' || e.sid === '17' || it.round) stage.classList.add('hp-full-demo');
+    if (it.round) {
+      tile.classList.add('round-tile');
+      stage.classList.add('round-stage');
+    }
     // Grid previews open the viewer. Keep their controls out of the tab order until then.
     it.previewOnly = it.previewOnly || (!!e.set.previewOnly && !compact);
     if (it.previewOnly) stage.inert = true;
@@ -160,6 +164,7 @@ const Gallery = (() => {
   // ---------- detail dialog ----------
   const zTags = document.getElementById('zTags');
   const zCode = document.getElementById('zCode');
+  const zDownload = document.getElementById('zDownload');
   // A reset operates on the stage lent to the viewer, including MOSS previews.
   const reset = $('button', 'tactile-reset', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>');
   reset.type = 'button';
@@ -290,7 +295,20 @@ const Gallery = (() => {
   }
 
   const fullCache = new Map();
+  let licenseText;
   async function fullSnippet(e) {
+    licenseText ??= fetch(SITE.licenseUrl).then(response => {
+      if (!response.ok) throw new Error('Unable to read the DawnUI license');
+      return response.text();
+    }).catch(error => {
+      licenseText = undefined;
+      throw error;
+    });
+    const [html, license] = await Promise.all([componentSnippet(e), licenseText]);
+    return html.replace(/^(<!doctype html>)/i, '$1\n<!--\n' + license.trim() + '\n-->');
+  }
+
+  async function componentSnippet(e) {
     if (e.it.standalone) return e.it.standalone(e.it.stage, libText);
     const key = `${e.sid}:${e.i}`;
     if (!fullCache.has(key)) {
@@ -355,11 +373,16 @@ UIM.building = null;
     zTags.innerHTML = tagsHTML(e);
     zCode.textContent = L('Building the full file…', '正在生成完整文件…');
     if (zCopyFull) zCopyFull.disabled = true;
+    if (zDownload) {
+      zDownload.hidden = !e.it.round;
+      zDownload.disabled = true;
+    }
     try {
       const text = await fullSnippet(e);
       if (seq !== fillSeq || !Z.open) return;
       zCode.textContent = text;
       if (zCopyFull) zCopyFull.disabled = false;
+      if (zDownload && e.it.round) zDownload.disabled = false;
     } catch (err) {
       if (seq !== fillSeq) return;
       console.error('standalone snippet', err);
@@ -429,6 +452,18 @@ UIM.building = null;
       copy(zCopyFull, zCode.textContent, zCopyReset);
     });
   }
+
+  zDownload?.addEventListener('click', () => {
+    if (!Z.open || zDownload.disabled) return;
+    const e = Z.set.items[Z.i]._e;
+    const slug = e.it.en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const url = URL.createObjectURL(new Blob([zCode.textContent], { type: 'text/html;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `dawnui-${e.sid}-${pad2(e.number)}-${slug}.html`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
 
   /* Call once the page has built its own content. */
   const boot = () => applyLang(LANG);

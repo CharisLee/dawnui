@@ -4,8 +4,8 @@
 </h1>
 
 <p align="center">
-  <b>387 个组件 · 9 个应用界面 · 2 个创意网站</b><br>
-  387 components · 9 app interfaces · 2 creative websites
+  <b>495 个组件 · 9 个应用界面 · 2 个创意网站</b><br>
+  495 components · 9 app interfaces · 2 creative websites
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 Run these commands in your project with Node.js 22.13+ to install DawnUI Free from the official site, search the library and export a component.
 
 ```sh
-npm install https://dawnui.csuyincs.dpdns.org/downloads/dawnui-0.1.0.tgz
+npm install https://dawnui.csuyincs.dpdns.org/downloads/dawnui-0.2.0.tgz
 npx dawnui search "玻璃"
 npx dawnui add cut-room
 ```
@@ -83,7 +83,7 @@ https://mcp.csuyincs.dpdns.org/mcp
 
 ### [组件 · Components](https://dawnui.csuyincs.dpdns.org/components/)
 
-387 个组件分为弹性、瞬间、机制、仪器、精简、构件、[维度](https://dawnui.csuyincs.dpdns.org/components/?set=10)、[手感](https://dawnui.csuyincs.dpdns.org/components/?set=14)、[智能](https://dawnui.csuyincs.dpdns.org/components/?set=15)、[默契](https://dawnui.csuyincs.dpdns.org/components/?set=16)、[直觉](https://dawnui.csuyincs.dpdns.org/components/?set=17)十一个合集。按 11 种类型筛选，或用「问 MOSS」搜索。313 个可以动手操作，74 个自动演示。
+495 个组件分为弹性、瞬间、机制、仪器、精简、构件、[维度](https://dawnui.csuyincs.dpdns.org/components/?set=10)、[手感](https://dawnui.csuyincs.dpdns.org/components/?set=14)、[智能](https://dawnui.csuyincs.dpdns.org/components/?set=15)、[默契](https://dawnui.csuyincs.dpdns.org/components/?set=16)、[直觉](https://dawnui.csuyincs.dpdns.org/components/?set=17)、[微缩](https://dawnui.csuyincs.dpdns.org/components/?set=miniature)、[刻度](https://dawnui.csuyincs.dpdns.org/components/?set=scale)、[轻巧](https://dawnui.csuyincs.dpdns.org/components/?set=light)十四个合集。按 11 种类型筛选，或用「问 MOSS」搜索。421 个可以动手操作，74 个自动演示。
 
 <details>
 <summary>09 智能 · 36 个 AI 交互组件 · AI interactions</summary>
@@ -98,6 +98,12 @@ https://mcp.csuyincs.dpdns.org/mcp
 
 <p align="center">
   <a href="https://dawnui.csuyincs.dpdns.org/components/"><img src="docs/readme/components.png" width="880" alt="组件库的流体玻璃精选作品、筛选栏和组件网格 · Component library with featured glass cards"></a>
+</p>
+
+[微缩](https://dawnui.csuyincs.dpdns.org/components/?set=miniature)、[刻度](https://dawnui.csuyincs.dpdns.org/components/?set=scale)和[轻巧](https://dawnui.csuyincs.dpdns.org/components/?set=light)各有 36 件圆盘组件。可以操作微型机械臂、拨动测量仪表，或把日常控件带进自己的网页。
+
+<p align="center">
+  <a href="https://dawnui.csuyincs.dpdns.org/components/?set=miniature"><img src="docs/readme/miniature.png" width="880" alt="微缩合集的可交互圆盘组件 · Interactive dials in Miniature"></a>
 </p>
 
 **带走一个组件**　打开组件详情，点击「复制完整文件」，保存为 `.html` 即可单独运行。「维度」「默契」「直觉」已将 React 运行库内置到导出文件中，无需安装。
@@ -182,13 +188,13 @@ python3 -m http.server 5178
 
 ### 许可
 
-DawnUI 采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)。个人学习、研究、教学等非商业用途可免费使用。分享副本时请保留协议及其中的 `Required Notice:` 行。客户项目、商业产品或企业网站等商业用途请先[联系清晨方白晓](mailto:csuyincs@gmail.com?subject=DawnUI%20commercial%20license)获取授权。
+DawnUI Free 的原创代码采用 [MIT 协议](LICENSE.md)，允许商用、修改和再分发。分发时请保留版权和许可声明。第三方字体、素材和依赖遵循各自的许可。
 
 ## English
 
 Try dragging the record on the home page, then open THIRTY-THREE to see how the same gesture works at the scale of a full website.
 
-- **[Components](https://dawnui.csuyincs.dpdns.org/components/)** — 387 interactions in eleven sets, including 36 [Dimensions](https://dawnui.csuyincs.dpdns.org/components/?set=10) cards, 36 [Tactile](https://dawnui.csuyincs.dpdns.org/components/?set=14) controls, 36 [AI](https://dawnui.csuyincs.dpdns.org/components/?set=15) components, 36 [Rapport](https://dawnui.csuyincs.dpdns.org/components/?set=16) controls and 36 [Intuition](https://dawnui.csuyincs.dpdns.org/components/?set=17) tools. Filter by type or search with Ask MOSS. Try 313 hands-on components and watch 74 animated demos. Open a component and choose **Copy full file** to save it as a standalone HTML page. Dimensions, Rapport and Intuition exports include the React runtime. The [3D models](https://dawnui.csuyincs.dpdns.org/components/?type=models) in Blocks support GLB downloads and offline interaction.
+- **[Components](https://dawnui.csuyincs.dpdns.org/components/)** — 495 interactions in fourteen sets, including 36 [Dimensions](https://dawnui.csuyincs.dpdns.org/components/?set=10) cards, 36 [Tactile](https://dawnui.csuyincs.dpdns.org/components/?set=14) controls, 36 [AI](https://dawnui.csuyincs.dpdns.org/components/?set=15) components, 36 [Rapport](https://dawnui.csuyincs.dpdns.org/components/?set=16) controls and 36 [Intuition](https://dawnui.csuyincs.dpdns.org/components/?set=17) tools. Filter by type or search with Ask MOSS. Try 421 hands-on components and watch 74 animated demos. Open a component and choose **Copy full file** to save it as a standalone HTML page. Dimensions, Rapport and Intuition exports include the React runtime. The [3D models](https://dawnui.csuyincs.dpdns.org/components/?type=models) in Blocks support GLB downloads and offline interaction.
 - **[Applications](https://dawnui.csuyincs.dpdns.org/apps/)** — Rotate the task graph in [Team Analytics](https://dawnui.csuyincs.dpdns.org/apps/#analytics), select a day, then compare deliveries across the week in the heatmap. Track a parcel in [Fold Express](https://dawnui.csuyincs.dpdns.org/apps/#delivery), choose a seat in [Dawn Air](https://dawnui.csuyincs.dpdns.org/apps/#air) or review a request in [Agent Operations](https://dawnui.csuyincs.dpdns.org/apps/#agents). All nine demos support English and Chinese and use sample data.
 - **[Creative](https://dawnui.csuyincs.dpdns.org/creative/)** — Spin the vinyl and browse album art at THIRTY-THREE. Inspect the fabric and take apart a 3D sling bag at VANTA.
 
@@ -200,7 +206,7 @@ Connect your agent via [remote MCP](#mcp) or [install the Skill](docs/agents.md#
 
 ### License
 
-DawnUI is free for non-commercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Keep the license and its `Required Notice:` line with shared copies. For commercial use, including client projects, products and company websites, [contact the author](mailto:csuyincs@gmail.com?subject=DawnUI%20commercial%20license) first.
+DawnUI Free’s original code is available under the [MIT License](LICENSE.md), including commercial use, modification and redistribution. Keep the copyright and license notices when distributing copies. Third-party fonts, assets and dependencies retain their own licenses.
 
 ---
 

@@ -18,6 +18,18 @@ const CATALOG = (() => {
   ];
 
   const TYPE = {
+    // 12 Miniature
+    miniature: `charts charts charts text sliders charts loaders toggles sliders sliders sliders charts
+                sliders sliders charts sliders toggles sliders sliders sliders sliders sliders sliders sliders
+                status charts status loaders toggles loaders charts charts charts charts charts charts`,
+    // 13 Scale · the handover's interleaved order
+    scale: `sliders charts charts charts charts sliders loaders charts charts sliders sliders charts
+            charts charts sliders charts sliders sliders sliders charts sliders charts charts loaders
+            sliders sliders text sliders charts status sliders charts text sliders sliders charts`,
+    // 14 Light
+    light: `loaders menus menus sliders toggles toggles buttons text toggles sliders sliders menus
+            toggles lists menus toggles loaders buttons buttons sliders sliders toggles sliders sliders
+            inputs inputs inputs buttons buttons status loaders status status charts charts buttons`,
     // 10 Rapport
     '16': `inputs inputs inputs inputs lists inputs status inputs inputs inputs menus inputs
            status status inputs status status status status status lists lists inputs inputs
@@ -70,6 +82,9 @@ const CATALOG = (() => {
 
   /* What each set is, in a line (from the set notes). */
   const ABOUT = {
+    miniature: ['Follow a sorting line, assemble with a robot arm and model the moon’s phases.', '拨动分拣线、操纵机械臂装配，沿月球外圈观察月相。'],
+    scale: ['Read a tape measure, watch an hourglass flip and follow the sun over the horizon.', '读卷尺上的刻度，看沙漏翻转，沿地平线观察日出日落。'],
+    light: ['Turn a volume knob, flip through pages and press to confirm.', '转动音量旋钮，拨动翻牌翻页，长按确认。'],
     '16': ['Paste an address, type a date in words or preview a change before committing.', '粘贴整段地址，用一句话填日期，提交前先看改动影响。'],
     '17': ['Shape easing curves, explore data and scrub through media.', '拖出缓动曲线，沿图表探索数据，逐帧预览画面。'],
     '15': ['Compose a prompt, review an agent’s plan and compare answers.', '写下提问，审阅智能体的执行计划，并排比较回答。'],

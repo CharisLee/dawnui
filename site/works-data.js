@@ -16,7 +16,7 @@
      hidden: true,                    // from works-edits.json: leave it off the page
      video: 'works/media/<id>.mp4',   // optional: play it on the site instead of opening the post
    } */
-const WORKS_UPDATED = "2026-12-25";
+const WORKS_UPDATED = "2026-12-31";
 const WORKS = [
   {
     "id": "7716149261281620709",
@@ -29,11 +29,11 @@ const WORKS = [
     "date": "2026-12-06",
     "kind": "video",
     "duration": 24,
-    "plays": 179024,
-    "likes": 5409,
-    "comments": 126,
-    "saves": 3817,
-    "shares": 728
+    "plays": 185176,
+    "likes": 5664,
+    "comments": 132,
+    "saves": 3991,
+    "shares": 776
   },
   {
     "id": "7699160962888109312",
@@ -46,11 +46,11 @@ const WORKS = [
     "date": "2026-10-21",
     "kind": "video",
     "duration": 110,
-    "plays": 507489,
-    "likes": 3551,
+    "plays": 508546,
+    "likes": 3576,
     "comments": 485,
-    "saves": 458,
-    "shares": 211
+    "saves": 470,
+    "shares": 215
   },
   {
     "id": "7668649612115529849",
@@ -63,11 +63,130 @@ const WORKS = [
     "date": "2026-07-31",
     "kind": "video",
     "duration": 60,
-    "plays": 406075,
-    "likes": 11893,
+    "plays": 407684,
+    "likes": 11928,
     "comments": 488,
-    "saves": 9763,
-    "shares": 2236
+    "saves": 9785,
+    "shares": 2257
+  },
+  {
+    "id": "7725361981197068795",
+    "title": {
+      "zh": "第13期｜轻巧，36个会回应的小控件"
+    },
+    "platform": "douyin",
+    "url": "https://www.douyin.com/video/7725361981197068795",
+    "poster": "site/works/7725361981197068795.webp",
+    "date": "2026-12-31",
+    "kind": "video",
+    "duration": 24,
+    "plays": 1483,
+    "likes": 42,
+    "comments": 2,
+    "saves": 21,
+    "shares": 7
+  },
+  {
+    "id": "7725068035145253071",
+    "title": {
+      "zh": "一只猫，讲透10种网页设计风格"
+    },
+    "platform": "douyin",
+    "url": "https://www.douyin.com/video/7725068035145253071",
+    "poster": "site/works/7725068035145253071.webp",
+    "date": "2026-12-30",
+    "kind": "video",
+    "duration": 126,
+    "plays": 1503,
+    "likes": 41,
+    "comments": 2,
+    "saves": 24,
+    "shares": 4
+  },
+  {
+    "id": "7724722098800206458",
+    "title": {
+      "zh": "不用写代码｜豆包工作实现丝滑交互网页"
+    },
+    "platform": "douyin",
+    "url": "https://www.douyin.com/video/7724722098800206458",
+    "poster": "site/works/7724722098800206458.webp",
+    "date": "2026-12-29",
+    "kind": "video",
+    "duration": 98,
+    "plays": 2751,
+    "likes": 137,
+    "comments": 14,
+    "saves": 96,
+    "shares": 14
+  },
+  {
+    "id": "7724719293518978937",
+    "title": {
+      "zh": "别贴静态表格！豆包工作做动态年终汇报"
+    },
+    "platform": "douyin",
+    "url": "https://www.douyin.com/video/7724719293518978937",
+    "poster": "site/works/7724719293518978937.webp",
+    "date": "2026-12-29",
+    "kind": "video",
+    "duration": 76,
+    "plays": 379,
+    "likes": 25,
+    "comments": 6,
+    "saves": 13,
+    "shares": 1
+  },
+  {
+    "id": "7724678670829376761",
+    "title": {
+      "zh": "第十一期 Dawnui让AI交互变得透明"
+    },
+    "platform": "douyin",
+    "url": "https://www.douyin.com/video/7724678670829376761",
+    "poster": "site/works/7724678670829376761.webp",
+    "date": "2026-12-29",
+    "kind": "video",
+    "duration": 24,
+    "plays": 7405,
+    "likes": 67,
+    "comments": 5,
+    "saves": 41,
+    "shares": 9
+  },
+  {
+    "id": "7723933432988440566",
+    "title": {
+      "zh": "一颗黑八，讲透8个代码创意动画工具"
+    },
+    "platform": "douyin",
+    "url": "https://www.douyin.com/video/7723933432988440566",
+    "poster": "site/works/7723933432988440566.webp",
+    "date": "2026-12-27",
+    "kind": "video",
+    "duration": 173,
+    "plays": 142515,
+    "likes": 4108,
+    "comments": 82,
+    "saves": 4589,
+    "shares": 1253
+  },
+  {
+    "id": "7723746980748868731",
+    "title": {
+      "zh": "第11期｜直觉，36个上手就懂的交互"
+    },
+    "platform": "douyin",
+    "url": "https://www.douyin.com/video/7723746980748868731",
+    "poster": "site/works/7723746980748868731.webp",
+    "date": "2026-12-26",
+    "kind": "video",
+    "duration": 24,
+    "plays": 15444,
+    "likes": 160,
+    "comments": 7,
+    "saves": 140,
+    "shares": 32
   },
   {
     "id": "7723294804520322234",
@@ -80,11 +199,11 @@ const WORKS = [
     "date": "2026-12-25",
     "kind": "video",
     "duration": 101,
-    "plays": 406,
-    "likes": 9,
-    "comments": 1,
-    "saves": 4,
-    "shares": 1
+    "plays": 6261,
+    "likes": 140,
+    "comments": 9,
+    "saves": 94,
+    "shares": 63
   },
   {
     "id": "7723212875540753081",
@@ -97,28 +216,11 @@ const WORKS = [
     "date": "2026-12-25",
     "kind": "video",
     "duration": 28,
-    "plays": 5658,
-    "likes": 116,
-    "comments": 7,
-    "saves": 94,
-    "shares": 23
-  },
-  {
-    "id": "7723179821827771702",
-    "title": {
-      "zh": "云端突围"
-    },
-    "platform": "douyin",
-    "url": "https://www.douyin.com/video/7723179821827771702",
-    "poster": "site/works/7723179821827771702.webp",
-    "date": "2026-12-25",
-    "kind": "video",
-    "duration": 0,
-    "plays": 202,
-    "likes": 7,
-    "comments": 0,
-    "saves": 1,
-    "shares": 0
+    "plays": 30788,
+    "likes": 531,
+    "comments": 24,
+    "saves": 528,
+    "shares": 115
   },
   {
     "id": "7722890937723162809",
@@ -131,11 +233,11 @@ const WORKS = [
     "date": "2026-12-24",
     "kind": "video",
     "duration": 24,
-    "plays": 7562,
-    "likes": 153,
-    "comments": 3,
-    "saves": 122,
-    "shares": 18
+    "plays": 11514,
+    "likes": 234,
+    "comments": 5,
+    "saves": 193,
+    "shares": 35
   },
   {
     "id": "7722856887033481209",
@@ -148,8 +250,8 @@ const WORKS = [
     "date": "2026-12-24",
     "kind": "video",
     "duration": 33,
-    "plays": 1288,
-    "likes": 16,
+    "plays": 1814,
+    "likes": 17,
     "comments": 0,
     "saves": 3,
     "shares": 0
@@ -165,11 +267,11 @@ const WORKS = [
     "date": "2026-12-23",
     "kind": "video",
     "duration": 10,
-    "plays": 2995,
-    "likes": 58,
+    "plays": 3765,
+    "likes": 59,
     "comments": 13,
-    "saves": 15,
-    "shares": 6
+    "saves": 18,
+    "shares": 9
   },
   {
     "id": "7722432813735681723",
@@ -182,11 +284,11 @@ const WORKS = [
     "date": "2026-12-23",
     "kind": "video",
     "duration": 18,
-    "plays": 14988,
-    "likes": 344,
-    "comments": 15,
-    "saves": 266,
-    "shares": 76
+    "plays": 25979,
+    "likes": 624,
+    "comments": 25,
+    "saves": 519,
+    "shares": 150
   },
   {
     "id": "7722186238493084900",
@@ -199,11 +301,11 @@ const WORKS = [
     "date": "2026-12-22",
     "kind": "video",
     "duration": 15,
-    "plays": 1619,
-    "likes": 15,
+    "plays": 2139,
+    "likes": 16,
     "comments": 2,
     "saves": 12,
-    "shares": 0
+    "shares": 4
   },
   {
     "id": "7721982726245643387",
@@ -216,10 +318,10 @@ const WORKS = [
     "date": "2026-12-21",
     "kind": "video",
     "duration": 20,
-    "plays": 2034,
-    "likes": 26,
-    "comments": 3,
-    "saves": 6,
+    "plays": 2430,
+    "likes": 27,
+    "comments": 4,
+    "saves": 9,
     "shares": 6
   },
   {
@@ -233,11 +335,11 @@ const WORKS = [
     "date": "2026-12-21",
     "kind": "video",
     "duration": 17,
-    "plays": 2126,
-    "likes": 56,
-    "comments": 7,
-    "saves": 31,
-    "shares": 12
+    "plays": 3114,
+    "likes": 78,
+    "comments": 9,
+    "saves": 51,
+    "shares": 21
   },
   {
     "id": "7721413230446401467",
@@ -250,11 +352,11 @@ const WORKS = [
     "date": "2026-12-20",
     "kind": "images",
     "duration": 0,
-    "plays": 59942,
-    "likes": 1361,
-    "comments": 42,
-    "saves": 960,
-    "shares": 256
+    "plays": 69821,
+    "likes": 1627,
+    "comments": 47,
+    "saves": 1168,
+    "shares": 317
   },
   {
     "id": "7721385930644344118",
@@ -267,11 +369,11 @@ const WORKS = [
     "date": "2026-12-20",
     "kind": "video",
     "duration": 98,
-    "plays": 3801,
+    "plays": 4045,
     "likes": 31,
     "comments": 8,
     "saves": 7,
-    "shares": 0
+    "shares": 1
   },
   {
     "id": "7721236793853950457",
@@ -284,11 +386,11 @@ const WORKS = [
     "date": "2026-12-19",
     "kind": "video",
     "duration": 24,
-    "plays": 5897,
-    "likes": 109,
+    "plays": 6514,
+    "likes": 131,
     "comments": 6,
-    "saves": 58,
-    "shares": 13
+    "saves": 64,
+    "shares": 14
   },
   {
     "id": "7721205130477192441",
@@ -301,11 +403,11 @@ const WORKS = [
     "date": "2026-12-19",
     "kind": "video",
     "duration": 98,
-    "plays": 18836,
-    "likes": 720,
-    "comments": 24,
-    "saves": 654,
-    "shares": 162
+    "plays": 24058,
+    "likes": 900,
+    "comments": 26,
+    "saves": 832,
+    "shares": 223
   },
   {
     "id": "7721026082996365041",
@@ -318,11 +420,11 @@ const WORKS = [
     "date": "2026-12-19",
     "kind": "video",
     "duration": 67,
-    "plays": 6659,
-    "likes": 48,
-    "comments": 5,
+    "plays": 6913,
+    "likes": 50,
+    "comments": 8,
     "saves": 4,
-    "shares": 28
+    "shares": 30
   },
   {
     "id": "7720297457419159409",
@@ -335,11 +437,11 @@ const WORKS = [
     "date": "2026-12-17",
     "kind": "video",
     "duration": 62,
-    "plays": 60095,
-    "likes": 2815,
-    "comments": 82,
-    "saves": 3402,
-    "shares": 719
+    "plays": 72376,
+    "likes": 3419,
+    "comments": 99,
+    "saves": 4052,
+    "shares": 898
   },
   {
     "id": "7719709890508769893",
@@ -352,10 +454,10 @@ const WORKS = [
     "date": "2026-12-15",
     "kind": "video",
     "duration": 75,
-    "plays": 15199,
+    "plays": 15591,
     "likes": 148,
     "comments": 18,
-    "saves": 30,
+    "saves": 31,
     "shares": 53
   },
   {
@@ -369,7 +471,7 @@ const WORKS = [
     "date": "2026-12-15",
     "kind": "images",
     "duration": 0,
-    "plays": 7736,
+    "plays": 7826,
     "likes": 24,
     "comments": 1,
     "saves": 4,
@@ -386,11 +488,11 @@ const WORKS = [
     "date": "2026-12-15",
     "kind": "video",
     "duration": 24,
-    "plays": 31183,
-    "likes": 754,
+    "plays": 33687,
+    "likes": 816,
     "comments": 19,
-    "saves": 684,
-    "shares": 101
+    "saves": 734,
+    "shares": 122
   },
   {
     "id": "7719522613844769145",
@@ -403,7 +505,7 @@ const WORKS = [
     "date": "2026-12-15",
     "kind": "video",
     "duration": 19,
-    "plays": 1396,
+    "plays": 1484,
     "likes": 21,
     "comments": 6,
     "saves": 5,
@@ -420,8 +522,8 @@ const WORKS = [
     "date": "2026-12-14",
     "kind": "video",
     "duration": 19,
-    "plays": 2374,
-    "likes": 35,
+    "plays": 2468,
+    "likes": 37,
     "comments": 7,
     "saves": 5,
     "shares": 6
@@ -437,11 +539,11 @@ const WORKS = [
     "date": "2026-12-13",
     "kind": "video",
     "duration": 90,
-    "plays": 2679,
+    "plays": 2819,
     "likes": 44,
     "comments": 10,
-    "saves": 9,
-    "shares": 11
+    "saves": 10,
+    "shares": 12
   },
   {
     "id": "7718839697262349578",
@@ -454,9 +556,9 @@ const WORKS = [
     "date": "2026-12-13",
     "kind": "video",
     "duration": 15,
-    "plays": 1919,
+    "plays": 2022,
     "likes": 36,
-    "comments": 1,
+    "comments": 2,
     "saves": 7,
     "shares": 2
   },
@@ -471,11 +573,11 @@ const WORKS = [
     "date": "2026-12-12",
     "kind": "video",
     "duration": 34,
-    "plays": 16955,
-    "likes": 239,
-    "comments": 10,
-    "saves": 84,
-    "shares": 42
+    "plays": 17693,
+    "likes": 255,
+    "comments": 11,
+    "saves": 90,
+    "shares": 55
   },
   {
     "id": "7718247727935778938",
@@ -488,8 +590,8 @@ const WORKS = [
     "date": "2026-12-11",
     "kind": "video",
     "duration": 39,
-    "plays": 4474,
-    "likes": 50,
+    "plays": 4548,
+    "likes": 51,
     "comments": 7,
     "saves": 7,
     "shares": 4
@@ -505,11 +607,11 @@ const WORKS = [
     "date": "2026-12-11",
     "kind": "video",
     "duration": 41,
-    "plays": 128830,
-    "likes": 3653,
-    "comments": 115,
-    "saves": 3180,
-    "shares": 506
+    "plays": 135097,
+    "likes": 3908,
+    "comments": 118,
+    "saves": 3364,
+    "shares": 568
   },
   {
     "id": "7717980466222088954",
@@ -522,11 +624,11 @@ const WORKS = [
     "date": "2026-12-11",
     "kind": "video",
     "duration": 75,
-    "plays": 3041,
-    "likes": 42,
+    "plays": 3155,
+    "likes": 46,
     "comments": 11,
-    "saves": 19,
-    "shares": 8
+    "saves": 20,
+    "shares": 10
   },
   {
     "id": "7717718817023727013",
@@ -539,11 +641,11 @@ const WORKS = [
     "date": "2026-12-10",
     "kind": "video",
     "duration": 24,
-    "plays": 181894,
-    "likes": 5276,
-    "comments": 123,
-    "saves": 3890,
-    "shares": 644
+    "plays": 191027,
+    "likes": 5974,
+    "comments": 129,
+    "saves": 4369,
+    "shares": 813
   },
   {
     "id": "7717454594607209320",
@@ -556,11 +658,11 @@ const WORKS = [
     "date": "2026-12-09",
     "kind": "video",
     "duration": 24,
-    "plays": 79046,
-    "likes": 1404,
+    "plays": 81151,
+    "likes": 1479,
     "comments": 28,
-    "saves": 995,
-    "shares": 123
+    "saves": 1052,
+    "shares": 133
   },
   {
     "id": "7717148663273330169",
@@ -573,11 +675,11 @@ const WORKS = [
     "date": "2026-12-08",
     "kind": "video",
     "duration": 44,
-    "plays": 13240,
-    "likes": 240,
+    "plays": 13419,
+    "likes": 242,
     "comments": 7,
-    "saves": 229,
-    "shares": 32
+    "saves": 232,
+    "shares": 33
   },
   {
     "id": "7716943390185289969",
@@ -590,8 +692,8 @@ const WORKS = [
     "date": "2026-12-08",
     "kind": "video",
     "duration": 101,
-    "plays": 4237,
-    "likes": 60,
+    "plays": 4598,
+    "likes": 62,
     "comments": 4,
     "saves": 10,
     "shares": 9
@@ -607,11 +709,11 @@ const WORKS = [
     "date": "2026-12-08",
     "kind": "video",
     "duration": 44,
-    "plays": 6091,
-    "likes": 125,
+    "plays": 6256,
+    "likes": 130,
     "comments": 9,
     "saves": 103,
-    "shares": 23
+    "shares": 25
   },
   {
     "id": "7715763790997966089",
@@ -624,11 +726,11 @@ const WORKS = [
     "date": "2026-12-05",
     "kind": "video",
     "duration": 28,
-    "plays": 23480,
-    "likes": 435,
-    "comments": 31,
-    "saves": 134,
-    "shares": 38
+    "plays": 25253,
+    "likes": 480,
+    "comments": 32,
+    "saves": 150,
+    "shares": 40
   },
   {
     "id": "7714715188221562138",
@@ -641,11 +743,11 @@ const WORKS = [
     "date": "2026-12-02",
     "kind": "video",
     "duration": 61,
-    "plays": 8887,
-    "likes": 180,
+    "plays": 9029,
+    "likes": 181,
     "comments": 39,
     "saves": 92,
-    "shares": 70
+    "shares": 71
   },
   {
     "id": "7714346571831217435",
@@ -658,7 +760,7 @@ const WORKS = [
     "date": "2026-12-01",
     "kind": "video",
     "duration": 46,
-    "plays": 2886,
+    "plays": 2970,
     "likes": 38,
     "comments": 0,
     "saves": 20,
@@ -675,11 +777,11 @@ const WORKS = [
     "date": "2026-11-30",
     "kind": "video",
     "duration": 44,
-    "plays": 10051,
-    "likes": 177,
+    "plays": 10222,
+    "likes": 179,
     "comments": 13,
-    "saves": 100,
-    "shares": 42
+    "saves": 101,
+    "shares": 43
   },
   {
     "id": "7713599819202716153",
@@ -692,7 +794,7 @@ const WORKS = [
     "date": "2026-11-29",
     "kind": "video",
     "duration": 49,
-    "plays": 1055,
+    "plays": 1089,
     "likes": 33,
     "comments": 11,
     "saves": 14,
@@ -709,9 +811,9 @@ const WORKS = [
     "date": "2026-11-28",
     "kind": "video",
     "duration": 20,
-    "plays": 5560,
+    "plays": 5609,
     "likes": 69,
-    "comments": 8,
+    "comments": 7,
     "saves": 28,
     "shares": 8
   },
@@ -726,7 +828,7 @@ const WORKS = [
     "date": "2026-11-27",
     "kind": "video",
     "duration": 30,
-    "plays": 1570,
+    "plays": 1589,
     "likes": 23,
     "comments": 1,
     "saves": 5,
@@ -743,7 +845,7 @@ const WORKS = [
     "date": "2026-11-27",
     "kind": "video",
     "duration": 31,
-    "plays": 2997,
+    "plays": 3026,
     "likes": 24,
     "comments": 6,
     "saves": 9,
@@ -760,7 +862,7 @@ const WORKS = [
     "date": "2026-11-23",
     "kind": "video",
     "duration": 372,
-    "plays": 545,
+    "plays": 564,
     "likes": 7,
     "comments": 3,
     "saves": 1,
@@ -777,7 +879,7 @@ const WORKS = [
     "date": "2026-11-23",
     "kind": "video",
     "duration": 121,
-    "plays": 1392,
+    "plays": 1413,
     "likes": 12,
     "comments": 4,
     "saves": 3,
@@ -794,7 +896,7 @@ const WORKS = [
     "date": "2026-11-22",
     "kind": "video",
     "duration": 181,
-    "plays": 1633,
+    "plays": 1659,
     "likes": 21,
     "comments": 2,
     "saves": 6,
@@ -811,7 +913,7 @@ const WORKS = [
     "date": "2026-11-21",
     "kind": "video",
     "duration": 62,
-    "plays": 1345,
+    "plays": 1371,
     "likes": 14,
     "comments": 1,
     "saves": 1,
@@ -828,11 +930,11 @@ const WORKS = [
     "date": "2026-11-21",
     "kind": "video",
     "duration": 17,
-    "plays": 3828,
-    "likes": 58,
+    "plays": 4988,
+    "likes": 60,
     "comments": 10,
-    "saves": 16,
-    "shares": 5
+    "saves": 17,
+    "shares": 6
   },
   {
     "id": "7710440239977811226",
@@ -845,7 +947,7 @@ const WORKS = [
     "date": "2026-11-20",
     "kind": "video",
     "duration": 26,
-    "plays": 1094,
+    "plays": 1104,
     "likes": 16,
     "comments": 2,
     "saves": 4,
@@ -862,7 +964,7 @@ const WORKS = [
     "date": "2026-11-20",
     "kind": "video",
     "duration": 16,
-    "plays": 2239,
+    "plays": 2250,
     "likes": 36,
     "comments": 4,
     "saves": 4,
@@ -879,7 +981,7 @@ const WORKS = [
     "date": "2026-11-18",
     "kind": "video",
     "duration": 38,
-    "plays": 1275,
+    "plays": 1298,
     "likes": 13,
     "comments": 5,
     "saves": 6,
@@ -896,7 +998,7 @@ const WORKS = [
     "date": "2026-11-17",
     "kind": "video",
     "duration": 29,
-    "plays": 5047,
+    "plays": 5058,
     "likes": 33,
     "comments": 3,
     "saves": 11,
@@ -913,7 +1015,7 @@ const WORKS = [
     "date": "2026-11-17",
     "kind": "video",
     "duration": 150,
-    "plays": 2877,
+    "plays": 2893,
     "likes": 54,
     "comments": 2,
     "saves": 11,
@@ -930,10 +1032,10 @@ const WORKS = [
     "date": "2026-11-17",
     "kind": "video",
     "duration": 50,
-    "plays": 5348,
-    "likes": 112,
+    "plays": 5410,
+    "likes": 113,
     "comments": 0,
-    "saves": 72,
+    "saves": 73,
     "shares": 10
   },
   {
@@ -947,7 +1049,7 @@ const WORKS = [
     "date": "2026-11-16",
     "kind": "video",
     "duration": 122,
-    "plays": 732,
+    "plays": 739,
     "likes": 11,
     "comments": 1,
     "saves": 0,
@@ -964,7 +1066,7 @@ const WORKS = [
     "date": "2026-11-15",
     "kind": "video",
     "duration": 194,
-    "plays": 11103,
+    "plays": 11126,
     "likes": 86,
     "comments": 8,
     "saves": 39,
@@ -981,11 +1083,11 @@ const WORKS = [
     "date": "2026-11-14",
     "kind": "video",
     "duration": 40,
-    "plays": 13111,
-    "likes": 245,
-    "comments": 19,
-    "saves": 209,
-    "shares": 57
+    "plays": 13182,
+    "likes": 246,
+    "comments": 22,
+    "saves": 208,
+    "shares": 58
   },
   {
     "id": "7707925136611003688",
@@ -998,7 +1100,7 @@ const WORKS = [
     "date": "2026-11-14",
     "kind": "video",
     "duration": 8,
-    "plays": 1404,
+    "plays": 1410,
     "likes": 8,
     "comments": 1,
     "saves": 2,
@@ -1015,7 +1117,7 @@ const WORKS = [
     "date": "2026-11-13",
     "kind": "video",
     "duration": 130,
-    "plays": 2396,
+    "plays": 2412,
     "likes": 31,
     "comments": 1,
     "saves": 6,
@@ -1032,10 +1134,10 @@ const WORKS = [
     "date": "2026-11-13",
     "kind": "video",
     "duration": 96,
-    "plays": 954,
-    "likes": 12,
+    "plays": 981,
+    "likes": 15,
     "comments": 1,
-    "saves": 3,
+    "saves": 5,
     "shares": 1
   },
   {
@@ -1049,10 +1151,10 @@ const WORKS = [
     "date": "2026-11-12",
     "kind": "video",
     "duration": 82,
-    "plays": 9878,
+    "plays": 9902,
     "likes": 91,
     "comments": 12,
-    "saves": 21,
+    "saves": 20,
     "shares": 7
   },
   {
@@ -1066,7 +1168,7 @@ const WORKS = [
     "date": "2026-11-12",
     "kind": "video",
     "duration": 19,
-    "plays": 5659,
+    "plays": 5708,
     "likes": 65,
     "comments": 3,
     "saves": 32,
@@ -1083,10 +1185,10 @@ const WORKS = [
     "date": "2026-11-11",
     "kind": "video",
     "duration": 43,
-    "plays": 7542,
+    "plays": 7554,
     "likes": 73,
     "comments": 4,
-    "saves": 9,
+    "saves": 10,
     "shares": 9
   },
   {
@@ -1100,7 +1202,7 @@ const WORKS = [
     "date": "2026-11-10",
     "kind": "video",
     "duration": 31,
-    "plays": 5057,
+    "plays": 5063,
     "likes": 45,
     "comments": 2,
     "saves": 12,
@@ -1117,10 +1219,10 @@ const WORKS = [
     "date": "2026-11-10",
     "kind": "video",
     "duration": 48,
-    "plays": 2710,
-    "likes": 30,
+    "plays": 2725,
+    "likes": 31,
     "comments": 2,
-    "saves": 8,
+    "saves": 9,
     "shares": 10
   },
   {
@@ -1134,11 +1236,11 @@ const WORKS = [
     "date": "2026-11-07",
     "kind": "video",
     "duration": 19,
-    "plays": 189102,
-    "likes": 4263,
+    "plays": 189683,
+    "likes": 4272,
     "comments": 126,
-    "saves": 366,
-    "shares": 2959
+    "saves": 372,
+    "shares": 2965
   },
   {
     "id": "7705233642796879803",
@@ -1151,7 +1253,7 @@ const WORKS = [
     "date": "2026-11-06",
     "kind": "video",
     "duration": 31,
-    "plays": 2955,
+    "plays": 2966,
     "likes": 49,
     "comments": 5,
     "saves": 8,
@@ -1168,10 +1270,10 @@ const WORKS = [
     "date": "2026-11-04",
     "kind": "video",
     "duration": 90,
-    "plays": 1219,
-    "likes": 15,
+    "plays": 1232,
+    "likes": 16,
     "comments": 0,
-    "saves": 4,
+    "saves": 5,
     "shares": 3
   },
   {
@@ -1185,10 +1287,10 @@ const WORKS = [
     "date": "2026-11-03",
     "kind": "video",
     "duration": 17,
-    "plays": 1056,
-    "likes": 11,
+    "plays": 1068,
+    "likes": 12,
     "comments": 1,
-    "saves": 2,
+    "saves": 3,
     "shares": 1
   },
   {
@@ -1202,7 +1304,7 @@ const WORKS = [
     "date": "2026-11-02",
     "kind": "video",
     "duration": 80,
-    "plays": 2671,
+    "plays": 2679,
     "likes": 26,
     "comments": 11,
     "saves": 7,
@@ -1219,7 +1321,7 @@ const WORKS = [
     "date": "2026-10-31",
     "kind": "video",
     "duration": 43,
-    "plays": 2986,
+    "plays": 2992,
     "likes": 32,
     "comments": 6,
     "saves": 8,
@@ -1236,7 +1338,7 @@ const WORKS = [
     "date": "2026-10-31",
     "kind": "video",
     "duration": 32,
-    "plays": 1892,
+    "plays": 1905,
     "likes": 28,
     "comments": 6,
     "saves": 12,
@@ -1253,11 +1355,11 @@ const WORKS = [
     "date": "2026-10-29",
     "kind": "video",
     "duration": 48,
-    "plays": 2820,
-    "likes": 46,
+    "plays": 2860,
+    "likes": 48,
     "comments": 1,
-    "saves": 57,
-    "shares": 8
+    "saves": 59,
+    "shares": 9
   },
   {
     "id": "7701316233580399881",
@@ -1270,8 +1372,8 @@ const WORKS = [
     "date": "2026-10-27",
     "kind": "video",
     "duration": 39,
-    "plays": 4383,
-    "likes": 83,
+    "plays": 4398,
+    "likes": 82,
     "comments": 0,
     "saves": 98,
     "shares": 11
@@ -1287,10 +1389,10 @@ const WORKS = [
     "date": "2026-10-25",
     "kind": "video",
     "duration": 26,
-    "plays": 25477,
+    "plays": 25487,
     "likes": 355,
     "comments": 18,
-    "saves": 126,
+    "saves": 125,
     "shares": 28
   },
   {
@@ -1304,7 +1406,7 @@ const WORKS = [
     "date": "2026-10-23",
     "kind": "video",
     "duration": 21,
-    "plays": 4436,
+    "plays": 4458,
     "likes": 63,
     "comments": 4,
     "saves": 29,
@@ -1321,7 +1423,7 @@ const WORKS = [
     "date": "2026-10-23",
     "kind": "video",
     "duration": 106,
-    "plays": 1599,
+    "plays": 1608,
     "likes": 27,
     "comments": 6,
     "saves": 7,
@@ -1338,10 +1440,10 @@ const WORKS = [
     "date": "2026-10-22",
     "kind": "video",
     "duration": 21,
-    "plays": 6852,
+    "plays": 6887,
     "likes": 66,
     "comments": 2,
-    "saves": 44,
+    "saves": 45,
     "shares": 5
   },
   {
@@ -1355,9 +1457,9 @@ const WORKS = [
     "date": "2026-10-20",
     "kind": "video",
     "duration": 38,
-    "plays": 26038,
+    "plays": 26123,
     "likes": 285,
-    "comments": 63,
+    "comments": 64,
     "saves": 63,
     "shares": 29
   },
@@ -1372,7 +1474,7 @@ const WORKS = [
     "date": "2026-10-20",
     "kind": "video",
     "duration": 214,
-    "plays": 1595,
+    "plays": 1600,
     "likes": 17,
     "comments": 5,
     "saves": 2,
@@ -1389,7 +1491,7 @@ const WORKS = [
     "date": "2026-10-18",
     "kind": "video",
     "duration": 93,
-    "plays": 3785,
+    "plays": 3795,
     "likes": 65,
     "comments": 5,
     "saves": 22,
@@ -1406,10 +1508,10 @@ const WORKS = [
     "date": "2026-10-17",
     "kind": "video",
     "duration": 37,
-    "plays": 228178,
-    "likes": 3596,
+    "plays": 228357,
+    "likes": 3601,
     "comments": 307,
-    "saves": 669,
+    "saves": 670,
     "shares": 583
   },
   {
@@ -1423,7 +1525,7 @@ const WORKS = [
     "date": "2026-10-15",
     "kind": "video",
     "duration": 51,
-    "plays": 2946,
+    "plays": 2953,
     "likes": 44,
     "comments": 6,
     "saves": 3,
@@ -1440,7 +1542,7 @@ const WORKS = [
     "date": "2026-10-14",
     "kind": "video",
     "duration": 134,
-    "plays": 2354,
+    "plays": 2362,
     "likes": 20,
     "comments": 9,
     "saves": 4,
@@ -1457,11 +1559,11 @@ const WORKS = [
     "date": "2026-10-13",
     "kind": "video",
     "duration": 50,
-    "plays": 167611,
-    "likes": 4260,
+    "plays": 168018,
+    "likes": 4268,
     "comments": 92,
-    "saves": 5066,
-    "shares": 814
+    "saves": 5077,
+    "shares": 818
   },
   {
     "id": "7696133952813206819",
@@ -1474,7 +1576,7 @@ const WORKS = [
     "date": "2026-10-13",
     "kind": "video",
     "duration": 22,
-    "plays": 3934,
+    "plays": 3950,
     "likes": 44,
     "comments": 3,
     "saves": 21,
@@ -1491,7 +1593,7 @@ const WORKS = [
     "date": "2026-10-12",
     "kind": "video",
     "duration": 0,
-    "plays": 5616,
+    "plays": 5634,
     "likes": 52,
     "comments": 7,
     "saves": 31,
@@ -1508,10 +1610,10 @@ const WORKS = [
     "date": "2026-10-12",
     "kind": "video",
     "duration": 18,
-    "plays": 4878,
-    "likes": 66,
+    "plays": 4907,
+    "likes": 67,
     "comments": 6,
-    "saves": 37,
+    "saves": 38,
     "shares": 6
   },
   {
@@ -1525,11 +1627,11 @@ const WORKS = [
     "date": "2026-10-11",
     "kind": "video",
     "duration": 20,
-    "plays": 88684,
-    "likes": 1744,
+    "plays": 88982,
+    "likes": 1751,
     "comments": 18,
-    "saves": 2283,
-    "shares": 355
+    "saves": 2290,
+    "shares": 356
   },
   {
     "id": "7695331589567302962",
@@ -1542,7 +1644,7 @@ const WORKS = [
     "date": "2026-10-11",
     "kind": "video",
     "duration": 11,
-    "plays": 13656,
+    "plays": 13716,
     "likes": 205,
     "comments": 21,
     "saves": 86,
@@ -1559,8 +1661,8 @@ const WORKS = [
     "date": "2026-10-11",
     "kind": "video",
     "duration": 14,
-    "plays": 2534,
-    "likes": 22,
+    "plays": 2555,
+    "likes": 23,
     "comments": 2,
     "saves": 10,
     "shares": 2
@@ -1576,9 +1678,9 @@ const WORKS = [
     "date": "2026-10-09",
     "kind": "video",
     "duration": 16,
-    "plays": 3149,
+    "plays": 3162,
     "likes": 24,
-    "comments": 14,
+    "comments": 15,
     "saves": 11,
     "shares": 0
   },
@@ -1593,7 +1695,7 @@ const WORKS = [
     "date": "2026-10-07",
     "kind": "video",
     "duration": 46,
-    "plays": 25733,
+    "plays": 25771,
     "likes": 868,
     "comments": 13,
     "saves": 1012,
@@ -1610,7 +1712,7 @@ const WORKS = [
     "date": "2026-10-04",
     "kind": "video",
     "duration": 49,
-    "plays": 2480,
+    "plays": 2493,
     "likes": 41,
     "comments": 3,
     "saves": 13,
@@ -1627,7 +1729,7 @@ const WORKS = [
     "date": "2026-10-03",
     "kind": "video",
     "duration": 24,
-    "plays": 3414,
+    "plays": 3425,
     "likes": 36,
     "comments": 4,
     "saves": 19,
@@ -1644,7 +1746,7 @@ const WORKS = [
     "date": "2026-09-29",
     "kind": "video",
     "duration": 82,
-    "plays": 1591,
+    "plays": 1605,
     "likes": 18,
     "comments": 0,
     "saves": 7,
@@ -1661,11 +1763,11 @@ const WORKS = [
     "date": "2026-09-28",
     "kind": "video",
     "duration": 156,
-    "plays": 8552,
-    "likes": 156,
+    "plays": 8823,
+    "likes": 158,
     "comments": 20,
-    "saves": 160,
-    "shares": 62
+    "saves": 166,
+    "shares": 64
   },
   {
     "id": "7689728804452945194",
@@ -1678,7 +1780,7 @@ const WORKS = [
     "date": "2026-09-26",
     "kind": "video",
     "duration": 38,
-    "plays": 1723,
+    "plays": 1734,
     "likes": 16,
     "comments": 2,
     "saves": 4,
@@ -1695,10 +1797,10 @@ const WORKS = [
     "date": "2026-09-25",
     "kind": "video",
     "duration": 14,
-    "plays": 17162,
+    "plays": 17177,
     "likes": 187,
     "comments": 15,
-    "saves": 88,
+    "saves": 87,
     "shares": 15
   },
   {
@@ -1712,10 +1814,10 @@ const WORKS = [
     "date": "2026-09-22",
     "kind": "video",
     "duration": 48,
-    "plays": 3862,
+    "plays": 3872,
     "likes": 61,
     "comments": 6,
-    "saves": 49,
+    "saves": 50,
     "shares": 15
   },
   {
@@ -1729,7 +1831,7 @@ const WORKS = [
     "date": "2026-09-21",
     "kind": "video",
     "duration": 23,
-    "plays": 2189,
+    "plays": 2195,
     "likes": 12,
     "comments": 8,
     "saves": 3,
@@ -1746,11 +1848,11 @@ const WORKS = [
     "date": "2026-09-17",
     "kind": "video",
     "duration": 16,
-    "plays": 8229,
+    "plays": 8300,
     "likes": 110,
     "comments": 2,
     "saves": 90,
-    "shares": 16
+    "shares": 17
   },
   {
     "id": "7685401237096795435",
@@ -1763,7 +1865,7 @@ const WORKS = [
     "date": "2026-09-14",
     "kind": "video",
     "duration": 26,
-    "plays": 5941,
+    "plays": 5957,
     "likes": 118,
     "comments": 6,
     "saves": 71,
@@ -1780,7 +1882,7 @@ const WORKS = [
     "date": "2026-09-11",
     "kind": "video",
     "duration": 43,
-    "plays": 10183,
+    "plays": 10204,
     "likes": 145,
     "comments": 12,
     "saves": 65,
@@ -1797,11 +1899,11 @@ const WORKS = [
     "date": "2026-09-07",
     "kind": "video",
     "duration": 19,
-    "plays": 16299,
-    "likes": 262,
-    "comments": 18,
-    "saves": 185,
-    "shares": 57
+    "plays": 16705,
+    "likes": 267,
+    "comments": 19,
+    "saves": 189,
+    "shares": 58
   },
   {
     "id": "7682430385153772827",
@@ -1814,7 +1916,7 @@ const WORKS = [
     "date": "2026-09-06",
     "kind": "video",
     "duration": 81,
-    "plays": 4206,
+    "plays": 4213,
     "likes": 99,
     "comments": 14,
     "saves": 102,
@@ -1831,7 +1933,7 @@ const WORKS = [
     "date": "2026-09-05",
     "kind": "video",
     "duration": 27,
-    "plays": 4854,
+    "plays": 4916,
     "likes": 72,
     "comments": 2,
     "saves": 46,
@@ -1848,11 +1950,11 @@ const WORKS = [
     "date": "2026-09-04",
     "kind": "video",
     "duration": 25,
-    "plays": 7576,
+    "plays": 7600,
     "likes": 126,
     "comments": 1,
-    "saves": 131,
-    "shares": 13
+    "saves": 130,
+    "shares": 15
   },
   {
     "id": "7680962416615623977",
@@ -1865,7 +1967,7 @@ const WORKS = [
     "date": "2026-09-02",
     "kind": "video",
     "duration": 22,
-    "plays": 4078,
+    "plays": 4085,
     "likes": 34,
     "comments": 8,
     "saves": 15,
@@ -1882,7 +1984,7 @@ const WORKS = [
     "date": "2026-08-31",
     "kind": "video",
     "duration": 23,
-    "plays": 5569,
+    "plays": 5611,
     "likes": 77,
     "comments": 2,
     "saves": 67,
@@ -1899,11 +2001,11 @@ const WORKS = [
     "date": "2026-08-29",
     "kind": "video",
     "duration": 42,
-    "plays": 13747,
-    "likes": 249,
+    "plays": 13797,
+    "likes": 250,
     "comments": 6,
     "saves": 254,
-    "shares": 28
+    "shares": 29
   },
   {
     "id": "7676637346947035578",
@@ -1916,10 +2018,10 @@ const WORKS = [
     "date": "2026-08-21",
     "kind": "video",
     "duration": 27,
-    "plays": 6002,
+    "plays": 6018,
     "likes": 102,
     "comments": 8,
-    "saves": 56,
+    "saves": 55,
     "shares": 22
   },
   {
@@ -1933,11 +2035,11 @@ const WORKS = [
     "date": "2026-08-16",
     "kind": "video",
     "duration": 16,
-    "plays": 7498,
-    "likes": 98,
+    "plays": 7638,
+    "likes": 97,
     "comments": 14,
     "saves": 57,
-    "shares": 35
+    "shares": 37
   },
   {
     "id": "7673554515118853417",
@@ -1950,7 +2052,7 @@ const WORKS = [
     "date": "2026-08-13",
     "kind": "video",
     "duration": 0,
-    "plays": 2600,
+    "plays": 2612,
     "likes": 23,
     "comments": 2,
     "saves": 9,
@@ -1967,10 +2069,10 @@ const WORKS = [
     "date": "2026-08-12",
     "kind": "video",
     "duration": 35,
-    "plays": 9160,
+    "plays": 9186,
     "likes": 129,
     "comments": 14,
-    "saves": 66,
+    "saves": 67,
     "shares": 29
   },
   {
@@ -1984,11 +2086,11 @@ const WORKS = [
     "date": "2026-08-05",
     "kind": "video",
     "duration": 36,
-    "plays": 47156,
-    "likes": 580,
+    "plays": 48928,
+    "likes": 593,
     "comments": 46,
-    "saves": 439,
-    "shares": 575
+    "saves": 445,
+    "shares": 606
   },
   {
     "id": "7669118005049912177",
@@ -2001,11 +2103,11 @@ const WORKS = [
     "date": "2026-08-01",
     "kind": "video",
     "duration": 75,
-    "plays": 25924,
+    "plays": 26002,
     "likes": 507,
-    "comments": 49,
-    "saves": 378,
-    "shares": 138
+    "comments": 50,
+    "saves": 379,
+    "shares": 139
   },
   {
     "id": "7668939670831953073",
@@ -2018,7 +2120,7 @@ const WORKS = [
     "date": "2026-08-01",
     "kind": "images",
     "duration": 0,
-    "plays": 44144,
+    "plays": 44240,
     "likes": 501,
     "comments": 29,
     "saves": 355,
@@ -2035,7 +2137,7 @@ const WORKS = [
     "date": "2026-08-01",
     "kind": "video",
     "duration": 14,
-    "plays": 5578,
+    "plays": 5620,
     "likes": 68,
     "comments": 7,
     "saves": 26,
@@ -2052,10 +2154,10 @@ const WORKS = [
     "date": "2026-07-30",
     "kind": "images",
     "duration": 0,
-    "plays": 21598,
+    "plays": 21641,
     "likes": 451,
     "comments": 29,
-    "saves": 383,
+    "saves": 384,
     "shares": 63
   },
   {

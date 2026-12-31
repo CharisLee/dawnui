@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DawnUI — 387 standalone micro-interactions</title>
-<meta name="description" content="DawnUI: 387 micro-interactions in eleven collections. Try each one and copy a self-contained HTML file. By 清晨方白晓.">
+<title>DawnUI — 495 standalone micro-interactions</title>
+<meta name="description" content="DawnUI: 495 micro-interactions in fourteen collections. Try each one and copy a self-contained HTML file. By 清晨方白晓.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="site/mark.svg" type="image/svg+xml">
 <script>
@@ -23,7 +23,8 @@
 <link rel="stylesheet" href="lib/set-12.css">
 <link rel="stylesheet" href="lib/set-13.css">
 <link rel="stylesheet" href="lib/set-14.css">
-<link rel="stylesheet" href="site/site.css?v=mobile1">
+<link rel="stylesheet" href="lib/round/outfit.css">
+<link rel="stylesheet" href="site/site.css?v=release495mit">
 <link rel="stylesheet" href="site/moss.css">
 <link rel="stylesheet" href="site/library.css?v=agents2"><script>if(!localStorage.getItem("uim-lang"))localStorage.setItem("uim-lang","zh");document.documentElement.dataset.mode=location.hash==="#creative"?"creative":["#apps","#web"].includes(location.hash)?"apps":"parts"</script><link rel="stylesheet" href="insights/traffic.css?v=rum3-hours"></head>
 <body data-page="home">
@@ -64,7 +65,7 @@
 
   <!-- ============ hero ============ -->
   <section class="hp-hero"><canvas id="motion" aria-hidden="true"></canvas><div class="c-switch" role="group" aria-label="Library">
-<button data-view="parts" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.55" fill="none"><rect x="2" y="2" rx="1.5" width="6" height="6"/><rect x="2" y="12" rx="1.5" width="6" height="6"/><rect x="12" y="12" rx="1.5" width="6" height="6"/><path d="M15 1v8m-4-4h8"/></svg><span data-en="Components" data-zh="组件">组件</span><small>387</small></button>
+<button data-view="parts" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.55" fill="none"><rect x="2" y="2" rx="1.5" width="6" height="6"/><rect x="2" y="12" rx="1.5" width="6" height="6"/><rect x="12" y="12" rx="1.5" width="6" height="6"/><path d="M15 1v8m-4-4h8"/></svg><span data-en="Components" data-zh="组件">组件</span><small>495</small></button>
 <button data-view="apps" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="M2 7.6h16M5 5.3h1m1 0h1"/></svg><span data-zh="应用" data-en="Applications">应用</span><small>09</small></button>
 <button data-view="creative" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M8.5 2C9.2 7.4 10.6 8.8 16 9.5 10.6 10.2 9.2 11.6 8.5 17 7.8 11.6 6.4 10.2 1 9.5 6.4 8.8 7.8 7.4 8.5 2Z"/><path d="M16 1v5M13.5 3.5h5M16 14v5M13.5 16.5h5"/></svg><span data-zh="创意" data-en="Creative">创意</span><small>02</small></button></div>
 <div class="c-parts c-copy">
@@ -73,10 +74,10 @@
       <span class="hp-l"><span data-en="worth getting right." data-zh="都值得做得刚刚好。">worth getting right.</span></span>
     </h1>
     <p class="hp-lede">
-      <span data-en="387 standalone micro-interactions. Try one, copy the code and make it yours." data-zh="387 个可独立使用的微交互组件。点开体验，复制代码，即可放进你的项目。">387 standalone micro-interactions. Try one, copy the code and make it yours.</span>
+      <span data-en="495 standalone micro-interactions. Try one, copy the code and make it yours." data-zh="495 个可独立使用的微交互组件。点开体验，复制代码，即可放进你的项目。">495 standalone micro-interactions. Try one, copy the code and make it yours.</span>
     </p>
     <div class="hp-ctas">
-      <a class="hp-btn hp-primary" href="components/"><span data-en="Browse all 387 components" data-zh="浏览全部 387 个组件">Browse all 387 components</span>
+      <a class="hp-btn hp-primary" href="components/"><span data-en="Browse all 495 components" data-zh="浏览全部 495 个组件">Browse all 495 components</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="hp-btn hp-ghost" href="#use"><span data-en="How to use" data-zh="如何使用">How to use</span></a>
     </div>
@@ -158,8 +159,8 @@
       <div class="hp-connect">
         <div class="hp-method">
           <h3>npm</h3>
-          <p><a href="downloads/dawnui-0.1.0.tgz" download class="hp-text-link" data-zh="下载 Free 安装包 ↓" data-en="Download Free package ↓">下载 Free 安装包 ↓</a> · <span data-zh="放到项目根目录后运行。需 Node.js 22.13+，支持 React 18+。" data-en="Run from your project folder with the archive inside. Node.js 22.13+, optional React 18+."></span></p>
-          <code id="npm-install">npm install ./dawnui-0.1.0.tgz</code>
+          <p><a href="downloads/dawnui-0.2.0.tgz" download class="hp-text-link" data-zh="下载 Free 安装包 ↓" data-en="Download Free package ↓">下载 Free 安装包 ↓</a> · <span data-zh="放到项目根目录后运行。需 Node.js 22.13+，支持 React 18+。" data-en="Run from your project folder with the archive inside. Node.js 22.13+, optional React 18+."></span></p>
+          <code id="npm-install">npm install ./dawnui-0.2.0.tgz</code>
           <button type="button" data-copy-id="npm-install"><span data-zh="复制命令" data-en="Copy command">复制命令</span></button>
         </div>
         <div class="hp-method">
@@ -292,7 +293,7 @@
       <div class="z-alt"></div>
       <p class="z-desc"></p>
       <div class="hp-z-code">
-        <div class="hp-z-code-hd"><span data-en="Standalone file" data-zh="完整单文件">Standalone file</span><span class="hp-z-code-act"><button id="zCopyFull"><span data-en="Copy full file" data-zh="复制完整文件">Copy full file</span></button></span></div>
+        <div class="hp-z-code-hd"><span data-en="Standalone file" data-zh="完整单文件">Standalone file</span><span class="hp-z-code-act"><button id="zCopyFull"><span data-en="Copy full file" data-zh="复制完整文件">Copy full file</span></button><button id="zDownload" type="button" hidden><span data-en="Download HTML" data-zh="下载 HTML">Download HTML</span></button></span></div>
         <pre id="zCode"></pre>
       </div>
       <div class="z-nav">
@@ -361,11 +362,18 @@
 <script src="lib/set-15.js" defer></script>
 <script src="lib/set-16.js" defer></script>
 <script src="lib/set-17.js" defer></script>
+<script src="lib/round/runtime.js" defer></script>
+<script src="lib/round/gestures.js" defer></script>
+<script src="lib/round/orbit.js" defer></script>
+<script src="lib/round/miniature.js" defer></script>
+<script src="lib/round/scale.js" defer></script>
+<script src="lib/round/light.js" defer></script>
+<script src="site/round.js" defer></script>
 <!-- the website -->
-<script src="site/catalog.js?v=free387" defer></script>
-<script src="site/nav.js?v=free387" defer></script>
-<script src="site/gallery.js?v=mobile1" defer></script>
-<script src="site/home.js?v=mobile1" defer></script>
+<script src="site/catalog.js?v=release495" defer></script>
+<script src="site/nav.js?v=release495" defer></script>
+<script src="site/gallery.js?v=release495mit" defer></script>
+<script src="site/home.js?v=release495mit" defer></script>
 <script src="site/moss.js?v=mobile1" defer></script><script src="web/catalog.js?v=analytics10" defer></script><script src="site/library.js?v=mobile1" defer></script>
 <script src="insights/quality.js?v=rum3-hours" defer></script><script src="insights/traffic.js?v=rum3-hours" defer></script>
 </body>

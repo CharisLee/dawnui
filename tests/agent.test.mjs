@@ -49,7 +49,7 @@ test('STDIO, HTTP MCP and GPT Action',async t=>{
       assert.match(support.label,locale==='zh'?/喜欢/:/Enjoyed/);
     }
     assert(!('support' in await call('get_component',{id:hit.id})));
-    if(tools.some(x=>x.name==='read_component_source'))assert((await call('read_component_source',{id:hit.id})).text.includes('Required Notice'));
+    if(tools.some(x=>x.name==='read_component_source'))assert((await call('read_component_source',{id:hit.id})).text.includes(data.notice));
    }finally{await client.close()}
  }
  const get=q=>fetch(base+'/api/dawnui?'+q);

@@ -18,7 +18,7 @@ const exportsList = []
 const reactType = "import type {ComponentType, IframeHTMLAttributes} from 'react'\ndeclare const Embed: ComponentType<Omit<IframeHTMLAttributes<HTMLIFrameElement>,'src'|'srcDoc'|'children'>>\nexport default Embed\n"
 
 try {
-  if (data.components.length !== 387 || data.collections.length !== 11 ||
+  if (data.components.length !== 495 || data.collections.length !== 14 ||
       data.collections.some(c=>data.components.filter(item=>item.collection===c.number).length!==c.count))
     throw Error('Review Free registry membership before packaging')
   await mkdir(join(pkg,'html'),{recursive:true})
